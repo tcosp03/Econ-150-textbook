@@ -901,3 +901,29 @@ body.ch17-view-focus .etb-ext-grid{
   }
 }
 </style>
+
+
+<!-- EXPERIMENTAL CHAPTER 17: PRACTICE HOMEWORK BAR AND PANINI NAVIGATION -->
+<style id="experimental-ch17-practice-bar">
+body.ch17-view-practice .etb-overall-float{display:block!important}
+.chapter17-topbar nav #etb-panini-toggle{
+  position:static!important;top:auto!important;right:auto!important;transform:none!important;
+  flex:0 0 auto;margin:0!important;
+}
+@media(max-width:820px){.chapter17-topbar nav #etb-panini-toggle{order:2}}
+</style>
+<script>
+(function(){
+  function placePanini(){
+    var panini=document.getElementById("etb-panini-toggle");
+    var menu=document.querySelector(".chapter17-menu-toggle");
+    if(!panini||!menu||!menu.parentElement)return;
+    if(panini.parentElement!==menu.parentElement) menu.insertAdjacentElement("afterend",panini);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",placePanini);
+  else placePanini();
+  new MutationObserver(placePanini).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<!-- /EXPERIMENTAL CHAPTER 17 -->
+
