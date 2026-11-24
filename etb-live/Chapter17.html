@@ -778,3 +778,38 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
 })();
 </script></body>
 </html>
+
+<style>
+/* Experimental Chapter 17 practice-page cleanup. */
+body.ch17-view-practice #chapter17-resources-view{
+  display:none!important;
+}
+body.ch17-view-resources #chapter17-practice-view{
+  display:none!important;
+}
+
+/* Start the Practice tab at the first concept check. */
+body.ch17-view-practice #chapter17-practice-view > .chapter17-view-heading,
+body.ch17-view-practice #chapter17-practice-view > .chapter17-view-note,
+body.ch17-view-practice .efb-root{
+  display:none!important;
+}
+body.ch17-view-practice #chapter17-view-stage{
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
+body.ch17-view-practice #chapter17-practice-view{
+  padding-top:0!important;
+  padding-bottom:0!important;
+  margin-top:0!important;
+}
+
+/* Remove only the unused space below the readiness check. */
+body.ch17-view-practice #chapter17-practice-view .pp-ready{
+  margin-bottom:0!important;
+}
+body.ch17-view-practice #chapter17-practice-view .pp-ready .pp-frame{
+  min-height:0!important;
+  height:460px!important;
+}
+</style>
