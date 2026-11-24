@@ -1075,3 +1075,32 @@ body.ch17-view-practice .etb-overall-float{
 </style>
 <!-- /EXPERIMENTAL CHAPTER 17: NAVIGATION AND HOMEWORK BUTTON REFINEMENT -->
 
+
+
+<!-- EXPERIMENTAL CHAPTER 17: BUTTON SCALE AND FOCUS WIDTH LOCK -->
+<style id="experimental-ch17-focus-lock">
+/* Slightly reduce the two Homework Progress controls while preserving tab typography. */
+.etb-overall-float-title,
+.etb-homework-instructions-toggle{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+  min-height:28px!important;
+  padding:6px 9px!important;
+}
+/* Keep the Focus reading block identical with the sidebar open or closed. */
+@media(min-width:821px){
+  body.ch17-view-focus .etb,
+  body.ch17-view-focus.chapter17-sidebar-open .etb,
+  body.ch17-view-focus.chapter17-right-rail-open .etb,
+  body.ch17-view-focus.chapter17-sidebar-open.chapter17-right-rail-open .etb{
+    width:min(1400px,calc(100vw - 192px))!important;
+    max-width:1400px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:96px!important;
+    padding-right:96px!important;
+  }
+}
+</style>
+<!-- /EXPERIMENTAL CHAPTER 17: BUTTON SCALE AND FOCUS WIDTH LOCK -->
+
