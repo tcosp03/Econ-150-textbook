@@ -927,3 +927,33 @@ body.ch17-view-practice .etb-overall-float{display:block!important}
 </script>
 <!-- /EXPERIMENTAL CHAPTER 17 -->
 
+
+
+<!-- EXPERIMENTAL CHAPTER 17: KEEP PRACTICE HOMEWORK BAR OUTSIDE HIDDEN RAIL -->
+<script>
+(function(){
+  var placeholder=null;
+  function syncPracticeBar(){
+    var bar=document.querySelector(".etb-overall-float");
+    if(!bar)return;
+    var practice=document.body.classList.contains("ch17-view-practice");
+    if(practice && bar.parentElement!==document.body){
+      placeholder=document.createComment("homework progress sidebar position");
+      bar.parentNode.insertBefore(placeholder,bar);
+      document.body.appendChild(bar);
+    }else if(!practice && placeholder && placeholder.parentNode){
+      placeholder.parentNode.insertBefore(bar,placeholder);
+      placeholder.parentNode.removeChild(placeholder);
+      placeholder=null;
+    }
+  }
+  function start(){
+    syncPracticeBar();
+    new MutationObserver(syncPracticeBar).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
+  else start();
+})();
+</script>
+<!-- /EXPERIMENTAL CHAPTER 17 -->
+
