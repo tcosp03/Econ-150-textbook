@@ -827,3 +827,59 @@ body.ch17-view-practice #chapter17-practice-view .pp-ready .pp-frame{
   display:none!important;
 }
 </style>
+
+<style>
+/* Experimental Chapter 17 Focus view: instructional content only. */
+body.ch17-view-focus .pp-panel,
+body.ch17-view-focus .pp-ready,
+body.ch17-view-focus #pp-frq-wrap,
+body.ch17-view-focus details.etb-check,
+body.ch17-view-focus details.etb-retrieval,
+body.ch17-view-focus details.etb-misc,
+body.ch17-view-focus .etb-exam,
+body.ch17-view-focus .etb-learnmore{
+  display:none!important;
+}
+
+/* Learn More belongs in Resources. */
+body.ch17-view-resources #chapter17-resources-view .etb-learnmore{
+  display:block!important;
+}
+
+/* Give the textbook view wider outer margins when both sidebars are closed. */
+@media (min-width:821px){
+  body:not(.chapter17-sidebar-open):not(.chapter17-right-rail-open) .etb{
+    width:min(1400px,calc(100vw - 96px))!important;
+    padding-left:48px!important;
+    padding-right:48px!important;
+  }
+
+  /* Keep the entire 2×2 externality grid inside the available reading column. */
+  body.chapter17-sidebar-open .etb-ext-matrix-wrap,
+  body.chapter17-right-rail-open .etb-ext-matrix-wrap,
+  body.chapter17-sidebar-open.chapter17-right-rail-open .etb-ext-matrix-wrap{
+    width:100%!important;
+    max-width:100%!important;
+    left:auto!important;
+    transform:none!important;
+    overflow:visible!important;
+  }
+
+  body.chapter17-sidebar-open .etb-ext-grid,
+  body.chapter17-right-rail-open .etb-ext-grid,
+  body.chapter17-sidebar-open.chapter17-right-rail-open .etb-ext-grid{
+    width:100%!important;
+  }
+}
+
+/* The Focus view has its own centered reading column. */
+body.ch17-view-focus .etb-ext-matrix-wrap{
+  width:100%!important;
+  max-width:100%!important;
+  left:auto!important;
+  transform:none!important;
+}
+body.ch17-view-focus .etb-ext-grid{
+  width:100%!important;
+}
+</style>
