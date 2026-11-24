@@ -883,3 +883,21 @@ body.ch17-view-focus .etb-ext-grid{
   width:100%!important;
 }
 </style>
+
+<style>
+/* Match the doubled outer margins in Textbook and Focus views. */
+@media (min-width:821px){
+  body:not(.chapter17-sidebar-open):not(.chapter17-right-rail-open) .etb{
+    width:min(1400px,calc(100vw - 192px))!important;
+    padding-left:96px!important;
+    padding-right:96px!important;
+  }
+
+  body.ch17-view-focus .etb{
+    max-width:1400px!important;
+    width:min(1400px,calc(100vw - 192px))!important;
+    padding-left:96px!important;
+    padding-right:96px!important;
+  }
+}
+</style>
