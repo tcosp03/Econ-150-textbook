@@ -5,6 +5,20 @@
 **Companion:** [52-chapter candidate bank](APHORISM-CANDIDATE-BANK.md).  
 **Owner/approval:** Benjamin approves the exact final words; an assistant proposes, investigates, tracks, and never silently substitutes wording.
 
+## Current publication status — November 27, 2026
+
+Econ #218 and Learning #173 and #182 are merged. Chapters 20–26 now contain **32 published aphorism cards** across the two books; all **28 minimum two-card slots** are filled. (November 28, 2026: Learning #194 reworded the Learning 23 Boring card as Benjamin's paraphrase and moved Packer in Learning 24 from a card to an in-text quotation; see the Learning `docs/APHORISM-BANK.md` entries for that date.) Images cover 13 of 14 chapters; Econ 25 is the only remaining chapter-anchor image. No approved aphorism placement in this range is pending merge. This count does not mean the full chapter-by-chapter audits are complete.
+
+The latest chapter changes were the Learning 21–22 reorganization in [Learning #182](https://github.com/bpacini-alt/edcor-310-textbook/pull/182). The [candidate bank](APHORISM-CANDIDATE-BANK.md#learning-21-22-reorganization--november-26-2026) records the card wording and placements; the [coverage tracker](APHORISM-COVERAGE-TRACKER.md#chapters-20-26-placement-status--november-27-2026) gives the current counts.
+
+## November 23 approvals — publication confirmed
+
+Benjamin approved Levitt as Econ 23’s second aphorism. [Econ #218](https://github.com/bpacini-alt/Econ-150-textbook/pull/218) places the exact quotation with Concept 4’s product-variety argument, preserves Chamberlin in Concept 1, and adds a matching two-line recap after the synthesis. The [approval and source record](APHORISM-CANDIDATE-BANK.md#levitt-approval-and-placement--november-23-2026) supersedes Levitt’s earlier candidate-only status. The earlier Econ #216 / Learning #171 follow-up is also merged.
+
+Benjamin approved Packer’s “The superb teacher also studies the students—studies them seriously and intently” as a distinct third card for Learning 24, and approved pairing “Teach ye diligently and my grace shall attend you” (D&C 88:78) with “Both are edified and rejoice together” (D&C 50:22) in Learning 26. Both placements were published in merged [Learning #173](https://github.com/bpacini-alt/edcor-310-textbook/pull/173). The [approval and source record](APHORISM-CANDIDATE-BANK.md#learning-24-and-26-approvals--november-23-2026) preserves wording and context.
+
+**Historical decision log below:** dated approval notes preserve their status at the time. Where older entries say a PR was pending merge or a chapter slot remained open, the November 27 refresh above supersedes that publication status; the approved wording and source notes remain useful.
+
 ## Why we are doing this
 
 An aphorism is **an insight packaged in a nugget**, not a slogan selected for sound. We want compact, durable reasoning tools: a sentence students can unpack, apply outside the chapter, and use to correct a tempting misconception. The saying is valuable *because* of the argument it carries. It should often be useful in life, work, professional teaching, civic life, or personal decision-making.
@@ -124,17 +138,27 @@ Examples where the aphorism overturns a tempting intuition:
 4. Assess chapter fit explicitly: Does the line compress a main idea of this chapter? Is it accurate on its own? Does it correct a likely misconception? Is it distinct from the chapter's existing headings, synthesis, and other aphorisms? Does the surrounding prose give it the needed limits?
 5. Check ownership and attribution. Separate exact quotation, adapted slogan, paraphrase, and Benjamin-authored wording. Record a source and page or stable link when known; leave attribution open when it is not verified.
 6. Bring Benjamin a short recommendation for this chapter: the existing line(s) worth keeping, any one or two strongest additions, the exact fit/location, and unresolved source or qualification questions. Do not put candidates from several chapters in one review batch.
-7. After approval, place the exact line in the prose after its idea is introduced, never at the chapter opening. Use the existing card structure with **Key aphorism** as its label and one short explanatory line. Put a collapsed **About the Aphorism** accordion farther along the nearby prose when sourcing or context deserves more room; keep the accordion separate from the card.
+7. After approval, place the exact line in the prose after its idea is introduced, never at the chapter opening. Use the existing card structure with **Key aphorism** as its label and one short explanatory line. When sourcing or context deserves more room, fold it into the card as a collapsed **Learn more** toggle (see "Learn more inside the card" below).
 8. Preview the chapter, confirm the placement and source notes, then update the tracker. Mark **Done** only after Benjamin approves the preview and merges the PR. If existing lines already fill the target, review them for fit rather than adding more.
 
 The tracker is the [52-chapter progress ledger](APHORISM-CANDIDATE-BANK.md#chapter-by-chapter-progress-tracker--started-november-10-2026). Its statuses distinguish unreviewed candidates, active PR work, placement holds, and completed chapters. An open PR is not a completed chapter.
 
 When Benjamin has approved a chapter's few strongest lines:
 
-- Add the approved **exact wording** in the live Chapter 11 card structure: a label, aphorism line, and short explanatory subtext. For this placement pass, label new cards **Key aphorism**. Place them in the prose after the idea has been introduced, never in a chapter-opening title block or before the relevant explanation. If more sourcing or interpretation is needed, add a separate collapsed **About the Aphorism** accordion farther along the relevant prose; keep it nearby, not stacked with the card. Recaps may follow chapter synthesis when they reinforce the prose without adding new aphorisms.
+- Add the approved **exact wording** in the live Chapter 11 card structure: a label, aphorism line, and short explanatory subtext. For this placement pass, label new cards **Key aphorism**. Place them in the prose after the idea has been introduced, never in a chapter-opening title block or before the relevant explanation. If more sourcing or interpretation is needed, put it in a collapsed **Learn more** toggle inside the card (see below). Recaps may follow chapter synthesis when they reinforce the prose without adding new aphorisms.
 - Repeat the same words in memorization quizzes, slides, and practice rather than silently rephrasing them.
 - Practice more than verbatim recall: retrieve; interpret; discriminate correct/incorrect applications; explain the mechanism; identify limits; apply to a novel case; return after spacing. See [Precise Practice](PRECISE-PRACTICE-DESIGN.md). These are anchors, **not** a fifth foundational practice engine.
 - AI feedback for explanations remains **provisional** and gated on instructor-scored rubric calibration; never present a numerical score as certified understanding without evidence.
+
+### Learn more inside the card (adopted November 27, 2026)
+
+Benjamin replaced the separate **About the Aphorism** accordion with a **Learn more** toggle inside the card, after Econ Chapter 23 showed how far a separate box can drift from its line. The context now can't come apart from the quote. Markup, placed as the card's last child:
+
+```html
+<details class="etb-aphorism-more" id="aph-…-about" data-narrate="skip"><summary>Learn more</summary><div class="etb-aphorism-more-body"><p>…</p></div></details>
+```
+
+`data-narrate="skip"` keeps the audio player from reading the toggle as a question. The styles are in the shared `aphorism/etb-aphorism.css`. Older chapters keep their separate **About the Aphorism** boxes until each chapter is revised; convert them then, not in a sweep. Benjamin may adjust the look as more chapters are converted.
 
 ### Historical review workflow — eight *candidates*, not eight pages of prose
 

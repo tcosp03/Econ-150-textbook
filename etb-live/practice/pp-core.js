@@ -131,6 +131,28 @@
     PP.resized = send;
   }
 
+  /* Keep the new question on screen after the panel changes size by itself.
+     In "Mix it up", the next question can be a different activity: a short one
+     after a tall graph shrinks the iframe, and the reader is left looking at the
+     page below the practice. Once the host has resized the iframe (this window
+     gets a resize event), scroll just enough to show el. "nearest" does nothing
+     when el is already visible. A timer covers the case where the height didn't
+     change and no resize comes. */
+  let revealEl = null, revealTimer = null;
+  function reveal() {
+    const el = revealEl;
+    revealEl = null;
+    clearTimeout(revealTimer);
+    if (el && el.isConnected && el.scrollIntoView) { el.style.scrollMarginTop = "16px"; el.scrollIntoView({ block: "nearest" }); }
+  }
+  PP.revealAfterResize = (el) => {
+    if (!embedded || !el) return;
+    revealEl = el;
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(reveal, 400);
+  };
+  root.addEventListener("resize", () => { if (revealEl) requestAnimationFrame(reveal); });
+
   /* ---------- interaction data (standard: docs/INTERACTION-DATA.md) ----------
    * Every scored response produces one "pp-event/1" object. Events always go
    * to an in-memory buffer (PP.data.events, used by QA and ?pp_debug=1).
@@ -183,10 +205,11 @@
     sort: "Sort every card into its best category, then check the whole board.",
     match: "Match each term to its meaning. Matched pairs disappear.",
     detective: "You are the teacher. Grade each student: A is complete and correct, A− is true but missing something essential, F has a fundamental error.",
-    quick: "Choose quickly, but read carefully. Use the arrow keys or tap a button.",
+    quick: "Choose an answer. Use the arrow keys or tap a button, and take the time you need.",
     compare: "Choose which option has more elastic demand. Use the keys or tap A or B.",
     calc: "Work each problem, then check. Turn on the formula, hints, or a worked example whenever you want them.",
     choice: "Choose the best answer, then check your reasoning.",
+    multiselect: "Select every correct option, then check. You need every correct option and no others. Read the feedback before continuing.",
     tiles: "Build the statement from the tiles. Use only the tiles that belong; order doesn't matter unless the prompt says so."
   };
   const TIER_LABELS = { 1: "Foundations", 2: "Apply", 3: "AP-style", 4: "Review" };
@@ -226,7 +249,7 @@
       const done = cs.counts[cs.tier] || 0;
       const pick = mix ? "mix" : activity.id;
       let h = '<div class="pp-panel">';
-      h += '<div class="pp-eyebrow">Concept ' + esc(concept.number) + ' practice</div>';
+      h += '<div class="pp-eyebrow">' + esc(concept.label || "Concept " + concept.number) + ' practice</div>';
       h += '<div class="pp-title">' + esc(concept.name) + "</div>";
       h += '<div class="pp-tiers" role="group" aria-label="Practice level">' + tiers.map((t) =>
         '<button type="button" data-tier="' + t + '" aria-pressed="' + (t === cs.tier) + '">' + '<span class="pp-tier-n">Tier ' + t + "</span>" + esc(tierLabel(t)) + "</button>").join("") + "</div>";
@@ -254,7 +277,11 @@
         save: () => store.save(),
         count: () => { cs.counts[cs.tier] = (cs.counts[cs.tier] || 0) + 1; store.save(); updateProgress(); },
         roundDone: () => {
-          if (mix) { cs.mixTurn[cs.tier] = (cs.mixTurn[cs.tier] || 0) + 1; store.save(); render(); return true; }
+          if (mix) {
+            cs.mixTurn[cs.tier] = (cs.mixTurn[cs.tier] || 0) + 1; store.save(); render();
+            PP.revealAfterResize(rootEl.querySelector(".pp-instruction"));
+            return true;
+          }
           return false;
         },
         rerender: () => render(),
@@ -308,17 +335,17 @@
     return root.PP_BANKS[id];
   };
 
-  PP.boot = async () => {
+  PP.boot = async (defaults = {}) => {
     const params = new URLSearchParams(location.search);
     if (embedded) document.documentElement.classList.add("pp-embedded");
     const rootEl = document.getElementById("pp-root");
     watchHeight(rootEl);
     try {
-      const bankId = params.get("bank");
+      const bankId = params.get("bank") || defaults.bank;
       const bank = await PP.loadBank(bankId);
       PP.configureData(bank);
       const store = makeStore("pp:" + bankId + ":" + (bank.storage_version || 1));
-      const which = params.get("concept") || "1";
+      const which = params.get("concept") || defaults.concept || "1";
       if (which === "ready") {
         if (!PP.mountReadiness) throw new Error("Readiness module missing");
         await PP.mountReadiness(rootEl, bank, store);
