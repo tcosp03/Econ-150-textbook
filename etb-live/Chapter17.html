@@ -767,7 +767,6 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
     function render(){
       var ready=eligible();
       wrap.classList.toggle("practice-frq-available",ready);
-      if(!ready)wrap.classList.remove("practice-frq-open");
     }
     button.addEventListener("click",function(){wrap.classList.add("practice-frq-open")});
     render();
