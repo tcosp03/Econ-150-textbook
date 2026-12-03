@@ -780,7 +780,7 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
       else{curve(left,100,right,285,"#145c78","MPB/D",right-48,278);curve(left,305,right,115,"#6b8190","MPC/S",right-45,122);curve(left,275,right,65,"#b23838","MSC",right-40,72);quantity(225,"Qm");quantity(180,"Qs");ctx.fillStyle="rgba(214,167,69,.38)";ctx.beginPath();ctx.moveTo(180,185);ctx.lineTo(225,210);ctx.lineTo(225,250);ctx.closePath();ctx.fill();ctx.font="bold 13px system-ui";ctx.fillStyle="#a4771c";ctx.fillText("DWL",195,225);}
     }
 
-    function drawGraph(canvas,gdata,preview,previewPoint){    function drawGraph(canvas,gdata,preview,previewPoint){
+    function drawGraph(canvas,gdata,preview,previewPoint){
       var ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.strokeStyle="#dce7eb";ctx.lineWidth=1;
       for(var x=55;x<w-25;x+=25){ctx.beginPath();ctx.moveTo(x,20);ctx.lineTo(x,h-55);ctx.stroke();}for(var y=20;y<h-55;y+=25){ctx.beginPath();ctx.moveTo(55,y);ctx.lineTo(w-25,y);ctx.stroke();}
       ctx.strokeStyle="#21313e";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(55,h-55);ctx.lineTo(w-25,h-55);ctx.moveTo(55,h-55);ctx.lineTo(55,20);ctx.stroke();ctx.font="16px system-ui";ctx.fillStyle="#21313e";ctx.fillText("P",20,28);ctx.fillText("Q",w-25,h-18);
