@@ -29,7 +29,7 @@
 
     const S = store.data;
     const R = S.ready = S.ready || { chosen: prior.map((p) => p.chapter), started: false, streak: 0, attempts: 0, stage: "q", turn: 0, cursors: {}, pending: null, unlocked: false };
-    const save = () => store.save();
+    const save = () => { store.save(); try { root.parent.postMessage({ kind: "etb-progress-updated" }, "*"); } catch (e) {} };
     const chosen = () => prior.filter((p) => R.chosen.includes(p.chapter));
 
     function nextItem() {

@@ -236,7 +236,7 @@
       const ctx = {
         state: ast,
         save: () => store.save(),
-        count: () => { cs.counts[cs.tier] = (cs.counts[cs.tier] || 0) + 1; if (mix) { cs.mixCounts = cs.mixCounts || {}; cs.mixCounts[cs.tier] = (cs.mixCounts[cs.tier] || 0) + 1; } store.save(); updateProgress(); },
+        count: () => { cs.counts[cs.tier] = (cs.counts[cs.tier] || 0) + 1; if (mix) { cs.mixCounts = cs.mixCounts || {}; cs.mixCounts[cs.tier] = (cs.mixCounts[cs.tier] || 0) + 1; } store.save(); updateProgress(); try { root.parent.postMessage({ kind: "etb-progress-updated" }, "*"); } catch (e) {} },
         roundDone: () => {
           if (mix) { cs.mixTurn[cs.tier] = (cs.mixTurn[cs.tier] || 0) + 1; store.save(); render(); return true; }
           return false;
