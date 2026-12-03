@@ -208,7 +208,9 @@
       const done = cs.counts[cs.tier] || 0;
       const pick = mix ? "mix" : activity.id;
       let h = '<div class="pp-panel">';
-      let inTextbookTab = false;\n      try { inTextbookTab = window.top !== window && window.top.document.body.classList.contains("ch17-view-textbook"); } catch (e) {}\n      if (!inTextbookTab) h += '<div class="pp-eyebrow">Concept ' + esc(concept.number) + ' practice</div>';
+      let inTextbookTab = false;
+      try { inTextbookTab = window.top !== window && window.top.document.body.classList.contains("ch17-view-textbook"); } catch (e) {}
+      if (!inTextbookTab) h += '<div class="pp-eyebrow">Concept ' + esc(concept.number) + ' practice</div>';
       h += '<div class="pp-title">' + esc(concept.name) + "</div>";
       const tierControls = '<div class="pp-tiers" role="group" aria-label="Practice level">' + tiers.map((t) =>
         '<button type="button" data-tier="' + t + '" aria-pressed="' + (t === cs.tier) + '">' + '<span class="pp-tier-n">Tier ' + t + "</span>" + esc(TIER_LABELS[t]) + "</button>").join("") + "</div>";
