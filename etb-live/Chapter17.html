@@ -769,18 +769,31 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
       var labels=[];graph.pieces.forEach(function(x){if(x[0]!=="axes")labels.push('<button type="button" class="etb-frq-graph-tool'+active("label",x[1])+'" data-graph-tool="label" data-graph-label="'+esc(x[1])+'"'+(locked?' disabled':'')+'>Place '+esc(x[1])+'</button>');});
       return '<div class="etb-frq-graph-wrap"><div class="etb-frq-graph-instruction"><strong>Interactive graph:</strong> Draw your curves or lines, then place the required labels on the graph.</div><canvas id="etb-frq-canvas" class="etb-frq-graph" width="400" height="400" aria-label="Interactive economics graph"></canvas><p class="etb-frq-graph-status">Choose a tool, then use the graph.</p><div class="etb-frq-graph-tools"><button type="button" class="etb-frq-graph-tool'+active("line")+'" data-graph-tool="line"'+(locked?' disabled':'')+'>Draw line</button><button type="button" class="etb-frq-graph-tool'+active("shade")+'" data-graph-tool="shade"'+(locked?' disabled':'')+'>Shade area</button>'+labels.join("")+'<button type="button" class="etb-frq-graph-tool'+active("undo")+'" data-graph-tool="undo"'+(locked?' disabled':'')+'>Undo</button><button type="button" class="etb-frq-graph-tool'+active("clear")+'" data-graph-tool="clear"'+(locked?' disabled':'')+'>Clear drawing</button></div></div>';
     }
-    function drawGraph(canvas,gdata){
+    function drawGraph(canvas,gdata,preview){
       var ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.strokeStyle="#dce7eb";ctx.lineWidth=1;
       for(var x=55;x<w-25;x+=25){ctx.beginPath();ctx.moveTo(x,20);ctx.lineTo(x,h-55);ctx.stroke();}for(var y=20;y<h-55;y+=25){ctx.beginPath();ctx.moveTo(55,y);ctx.lineTo(w-25,y);ctx.stroke();}
       ctx.strokeStyle="#21313e";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(55,h-55);ctx.lineTo(w-25,h-55);ctx.moveTo(55,h-55);ctx.lineTo(55,20);ctx.stroke();ctx.font="16px system-ui";ctx.fillStyle="#21313e";ctx.fillText("P",20,28);ctx.fillText("Q",w-25,h-18);
-      (gdata.shades||[]).forEach(function(a){ctx.fillStyle="rgba(214,167,69,.38)";ctx.fillRect(a[0],a[1],a[2]-a[0],a[3]-a[1]);});(gdata.strokes||[]).forEach(function(a){ctx.strokeStyle="#145c78";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.stroke();});ctx.font="bold 16px system-ui";ctx.fillStyle="#a33a2b";(gdata.labels||[]).forEach(function(a){ctx.fillText(a.text,a.x,a.y);});
+      (gdata.shades||[]).forEach(function(a){ctx.fillStyle="rgba(214,167,69,.38)";if(Array.isArray(a[0])){if(a.length>=3){ctx.beginPath();ctx.moveTo(a[0][0],a[0][1]);for(var j=1;j<a.length;j++)ctx.lineTo(a[j][0],a[j][1]);ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(170,125,35,.8)";ctx.lineWidth=1.5;ctx.stroke();}}else{ctx.fillRect(a[0],a[1],a[2]-a[0],a[3]-a[1]);}});
+      (gdata.strokes||[]).forEach(function(a){ctx.strokeStyle="#145c78";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.stroke();});
+      ctx.font="bold 16px system-ui";ctx.fillStyle="#a33a2b";(gdata.labels||[]).forEach(function(a){ctx.fillText(a.text,a.x,a.y);});
+      if(preview){ctx.strokeStyle="#145c78";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(preview[0],preview[1]);ctx.lineTo(preview[2],preview[3]);ctx.stroke();}
     }
     function attachGraph(i,locked){
       var canvas=document.getElementById("etb-frq-canvas");if(!canvas)return;state.graphs=state.graphs||{};var g=normalizeGraph((state.responses[i]&&state.responses[i].graph)||state.graphs[i]);state.graphs[i]=g;drawGraph(canvas,g);if(locked)return;
       function point(e){var r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(canvas.width,(e.clientX-r.left)*canvas.width/r.width)),Math.max(0,Math.min(canvas.height,(e.clientY-r.top)*canvas.height/r.height))];}
-      var start=null;canvas.addEventListener("pointerdown",function(e){if(state.graphMode==="line"||state.graphMode==="shade"){start=point(e);canvas.setPointerCapture(e.pointerId);}});
-      canvas.addEventListener("pointerup",function(e){if(!start)return;var end=point(e);if(state.graphMode==="line")g.strokes.push([start[0],start[1],end[0],end[1]]);else g.shades.push([Math.min(start[0],end[0]),Math.min(start[1],end[1]),Math.max(start[0],end[0]),Math.max(start[1],end[1])]);start=null;drawGraph(canvas,g);});
-      canvas.addEventListener("click",function(e){if(state.graphMode==="label"&&state.graphLabel){var p=point(e);g.labels.push({text:state.graphLabel,x:p[0],y:p[1]});state.graphMode="";drawGraph(canvas,g);}});
+      var start=null;
+      canvas.addEventListener("pointerdown",function(e){if(state.graphMode==="line"){start=point(e);canvas.setPointerCapture(e.pointerId);}});
+      canvas.addEventListener("pointermove",function(e){if(!start||state.graphMode!=="line")return;var p=point(e);drawGraph(canvas,g,[start[0],start[1],p[0],p[1]]);});
+      canvas.addEventListener("pointerup",function(e){if(!start)return;var end=point(e);g.strokes.push([start[0],start[1],end[0],end[1]]);start=null;drawGraph(canvas,g);});
+      canvas.addEventListener("click",function(e){
+        var p=point(e);
+        if(state.graphMode==="shade"){
+          var last=g.shades[g.shades.length-1];
+          if(!Array.isArray(last)||!Array.isArray(last[0])||last.length>=4){last=[p];g.shades.push(last);}else{last.push(p);}
+          drawGraph(canvas,g);return;
+        }
+        if(state.graphMode==="label"&&state.graphLabel){g.labels.push({text:state.graphLabel,x:p[0],y:p[1]});state.graphMode="";drawGraph(canvas,g);}
+      });
     }
     function render(){
       var i=Math.max(0,Math.min(FRQS.length-1,Number(state.current)||0)),q=FRQS[i],r=state.responses[i],isSubmitted=!!(r&&r.submitted);
