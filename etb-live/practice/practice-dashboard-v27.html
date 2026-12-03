@@ -84,10 +84,11 @@ function loadBank(spec){
  return bankCache[spec.id];
 }
 function tiersFor(c){return[1,2,3].filter(function(t){return(c.activities||[]).some(function(a){return Number(a.tier)===t})})}
-function tier(cs,t){var c=Number(cs&&cs.mixCounts&&cs.mixCounts[t]||0);return{attempted:c,goal:goals[t],pct:Math.min(100,Math.round(c/goals[t]*100)),complete:c>=goals[t]}}
+function mixAttemptCount(cs,t){var m=cs&&cs.mixCounts;if(m&&Object.keys(m).length)return Number(m[t]||0);return Number(cs&&cs.counts&&cs.counts[t]||0)}
+function tier(cs,t){var c=mixAttemptCount(cs,t);return{attempted:c,goal:goals[t],pct:Math.min(100,Math.round(c/goals[t]*100)),complete:c>=goals[t]}}
 function conceptProgress(spec,c){
- var S=read(spec.storageKey||("pp:"+spec.id+":1")),cs=S.concepts&&S.concepts[c.id]||{},ts=tiersFor(c),attempts=cs.mixCounts||{},required=0,attempted=0;
- ts.forEach(function(t){required+=goals[t];attempted+=Math.min(Number(attempts[t]||0),goals[t]);});
+ var S=read(spec.storageKey||("pp:"+spec.id+":1")),cs=S.concepts&&S.concepts[c.id]||{},ts=tiersFor(c),required=0,attempted=0;
+ ts.forEach(function(t){required+=goals[t];attempted+=Math.min(mixAttemptCount(cs,t),goals[t]);});
  return{pct:required?Math.round(attempted/required*100):0,tiers:ts,hasMastery:required>0,attempted:attempted,goal:required};
 }
 function detailCard(spec,c){
@@ -101,7 +102,7 @@ function frqWasAttempted(spec){
 }
 function chapterHomeworkProgress(spec,bank){
  var S=read(spec.storageKey||("pp:"+spec.id+":1")),concepts=bank.concepts||[],total=0,earned=0;
- concepts.forEach(function(c){var ts=tiersFor(c),cs=S.concepts&&S.concepts[c.id]||{},mix=cs.mixCounts||{};ts.forEach(function(t){total+=goals[t];earned+=Math.min(Number(mix[t]||0),goals[t])})});
+ concepts.forEach(function(c){var ts=tiersFor(c),cs=S.concepts&&S.concepts[c.id]||{};ts.forEach(function(t){total+=goals[t];earned+=Math.min(mixAttemptCount(cs,t),goals[t])})});
  if(spec.id!=="econ-150-ch17")return{pct:total?Math.round(earned/total*100):0,earned:earned,total:total};
  var frq=frqWasAttempted(spec),regularPct=Math.round((earned+(frq?1:0))/(total+1)*100),ready=S.ready||{},streak=Math.min(Number(ready.streak)||0,5),readinessPct=Math.round((streak+(frq?1:0))/6*100);
  return{pct:Math.max(regularPct,readinessPct),earned:earned,total:total};
@@ -148,7 +149,7 @@ function render(){
   var total=0,complete=0,loaded=0,html=[];
   if(scope==="chapter"){
    var item=items[0];
-   if(item.bank&&item.bank.concepts){loaded=1;html.push(chapterSummary(item.spec,item.bank,false).html);item.bank.concepts.forEach(function(c){var x=detailCard(item.spec,c);html.push(x.html);total++;if(x.all)complete++})}
+   if(item.bank&&item.bank.concepts){loaded=1;item.bank.concepts.forEach(function(c){var x=detailCard(item.spec,c);html.push(x.html);total++;if(x.all)complete++})}
   }else{
    items.forEach(function(item){if(!item.bank||!item.bank.concepts)return;loaded++;var x=chapterSummary(item.spec,item.bank,scope==="unit");html.push(x.html);total++;if(x.pct>=100)complete++});
   }
