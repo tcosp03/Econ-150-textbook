@@ -770,7 +770,7 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
     }
     function drawGraph(canvas,gdata){
       var ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.strokeStyle="#dce7eb";ctx.lineWidth=1;
-      for(var x=70;x<w-30;x+=55){ctx.beginPath();ctx.moveTo(x,25);ctx.lineTo(x,h-55);ctx.stroke();}for(var y=35;y<h-55;y+=45){ctx.beginPath();ctx.moveTo(50,y);ctx.lineTo(w-30,y);ctx.stroke();}
+      for(var x=55;x<w-25;x+=25){ctx.beginPath();ctx.moveTo(x,20);ctx.lineTo(x,h-55);ctx.stroke();}for(var y=20;y<h-55;y+=25){ctx.beginPath();ctx.moveTo(55,y);ctx.lineTo(w-25,y);ctx.stroke();}
       ctx.strokeStyle="#21313e";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(55,h-55);ctx.lineTo(w-25,h-55);ctx.moveTo(55,h-55);ctx.lineTo(55,20);ctx.stroke();ctx.font="16px system-ui";ctx.fillStyle="#21313e";ctx.fillText("P",20,28);ctx.fillText("Q",w-25,h-18);
       (gdata.shades||[]).forEach(function(a){ctx.fillStyle="rgba(214,167,69,.38)";ctx.fillRect(a[0],a[1],a[2]-a[0],a[3]-a[1]);});(gdata.strokes||[]).forEach(function(a){ctx.strokeStyle="#145c78";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.stroke();});ctx.font="bold 16px system-ui";ctx.fillStyle="#a33a2b";(gdata.labels||[]).forEach(function(a){ctx.fillText(a.text,a.x,a.y);});
     }
