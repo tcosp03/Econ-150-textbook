@@ -767,9 +767,20 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
     function graphMarkup(graph,gdata,locked){
       var active=function(t,l){return state.graphMode===t&&(!l||state.graphLabel===l)?' is-active':'';};
       var labels=[];graph.pieces.forEach(function(x){if(x[0]!=="axes")labels.push('<button type="button" class="etb-frq-graph-tool'+active("label",x[1])+'" data-graph-tool="label" data-graph-label="'+esc(x[1])+'"'+(locked?' disabled':'')+'>Place '+esc(x[1])+'</button>');});
+      if(locked)return '<div class="etb-frq-graph-pair"><div class="etb-frq-graph-panel"><div class="etb-frq-graph-panel-title">Your graph</div><canvas id="etb-frq-canvas" class="etb-frq-graph" width="400" height="400" aria-label="Your submitted economics graph"></canvas></div><div class="etb-frq-graph-panel"><div class="etb-frq-graph-panel-title">Correct graph</div><canvas id="etb-frq-reference-canvas" class="etb-frq-graph" width="400" height="400" aria-label="Correct economics graph"></canvas></div></div>';
       return '<div class="etb-frq-graph-wrap"><div class="etb-frq-graph-instruction"><strong>Interactive graph:</strong> Draw your curves or lines, then place the required labels on the graph.</div><canvas id="etb-frq-canvas" class="etb-frq-graph" width="400" height="400" aria-label="Interactive economics graph"></canvas><p class="etb-frq-graph-status">Choose a tool, then use the graph.</p><div class="etb-frq-graph-tools"><button type="button" class="etb-frq-graph-tool'+active("line")+'" data-graph-tool="line"'+(locked?' disabled':'')+'>Draw line</button><button type="button" class="etb-frq-graph-tool'+active("shade")+'" data-graph-tool="shade"'+(locked?' disabled':'')+'>Shade area</button>'+labels.join("")+'<button type="button" class="etb-frq-graph-tool'+active("undo")+'" data-graph-tool="undo"'+(locked?' disabled':'')+'>Undo</button><button type="button" class="etb-frq-graph-tool'+active("clear")+'" data-graph-tool="clear"'+(locked?' disabled':'')+'>Clear drawing</button></div></div>';
     }
-    function drawGraph(canvas,gdata,preview,previewPoint){
+    function drawReferenceGraph(canvas,graph){
+      drawGraph(canvas,{strokes:[],labels:[],shades:[]});
+      var ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height,left=70,right=w-45,top=55,bottom=h-80;
+      function curve(x1,y1,x2,y2,color,label,lx,ly){ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.font="bold 14px system-ui";ctx.fillStyle=color;ctx.fillText(label,lx,ly);}
+      function quantity(x,label){ctx.strokeStyle="#7e8b92";ctx.lineWidth=1.5;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(x,bottom);ctx.lineTo(x,120);ctx.stroke();ctx.setLineDash([]);ctx.font="14px system-ui";ctx.fillStyle="#21313e";ctx.fillText(label,x-12,bottom+24);}
+      if(graph.type==="positive"){curve(left,105,right,300,"#145c78","MPB/D",right-62,292);curve(left,70,right,265,"#2f7d4b","MSB",right-40,255);curve(left,305,right,105,"#6b8190","MPC/S",right-62,112);quantity(225,"Qm");quantity(285,"Qs");}
+      else if(graph.type==="congestion"){curve(left,100,right,285,"#145c78","Benefit/Demand",right-116,278);curve(left,305,right,115,"#6b8190","MPC",right-38,122);curve(left,275,right,65,"#b23838","MSC",right-38,72);quantity(225,"Market trips");quantity(180,"Efficient trips");}
+      else{curve(left,100,right,285,"#145c78","MPB/D",right-48,278);curve(left,305,right,115,"#6b8190","MPC/S",right-45,122);curve(left,275,right,65,"#b23838","MSC",right-40,72);quantity(225,"Qm");quantity(180,"Qs");ctx.fillStyle="rgba(214,167,69,.38)";ctx.beginPath();ctx.moveTo(180,185);ctx.lineTo(225,210);ctx.lineTo(225,250);ctx.closePath();ctx.fill();ctx.font="bold 13px system-ui";ctx.fillStyle="#a4771c";ctx.fillText("DWL",195,225);}
+    }
+
+    function drawGraph(canvas,gdata,preview,previewPoint){    function drawGraph(canvas,gdata,preview,previewPoint){
       var ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.strokeStyle="#dce7eb";ctx.lineWidth=1;
       for(var x=55;x<w-25;x+=25){ctx.beginPath();ctx.moveTo(x,20);ctx.lineTo(x,h-55);ctx.stroke();}for(var y=20;y<h-55;y+=25){ctx.beginPath();ctx.moveTo(55,y);ctx.lineTo(w-25,y);ctx.stroke();}
       ctx.strokeStyle="#21313e";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(55,h-55);ctx.lineTo(w-25,h-55);ctx.moveTo(55,h-55);ctx.lineTo(55,20);ctx.stroke();ctx.font="16px system-ui";ctx.fillStyle="#21313e";ctx.fillText("P",20,28);ctx.fillText("Q",w-25,h-18);
@@ -781,7 +792,7 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
       if(previewPoint){ctx.beginPath();ctx.fillStyle=previewPoint.color;ctx.arc(previewPoint.x,previewPoint.y,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();}
     }
     function attachGraph(i,locked){
-      var canvas=document.getElementById("etb-frq-canvas");if(!canvas)return;state.graphs=state.graphs||{};var g=normalizeGraph((state.responses[i]&&state.responses[i].graph)||state.graphs[i]);state.graphs[i]=g;drawGraph(canvas,g);if(locked)return;
+      var canvas=document.getElementById("etb-frq-canvas");if(!canvas)return;state.graphs=state.graphs||{};var g=normalizeGraph((state.responses[i]&&state.responses[i].graph)||state.graphs[i]);state.graphs[i]=g;drawGraph(canvas,g);if(locked){var reference=document.getElementById("etb-frq-reference-canvas");if(reference)drawReferenceGraph(reference,GRAPHS[i]);return;}
       function point(e){var r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(canvas.width,(e.clientX-r.left)*canvas.width/r.width)),Math.max(0,Math.min(canvas.height,(e.clientY-r.top)*canvas.height/r.height))];}
       var shadeDots=["#d3a900","#2f7d4b","#c86d1c","#b23838","#7548a8","#2d6098"];
       function shadeIndex(){var last=g.shades[g.shades.length-1];return Array.isArray(last)&&Array.isArray(last[0])&&last.length<4?Math.max(0,g.shades.length-1):g.shades.length;}
@@ -1277,4 +1288,12 @@ body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-tool.is-active:hover:not(:di
 
 <style id="experimental-ch17-frq-points-left-aligned">
 body.ch17-view-practice #pp-frq-wrap .etb-frq-pts{flex:0 0 48px!important;text-align:left!important}
+</style>
+
+<style id="experimental-ch17-frq-submitted-graph-pair">
+body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-pair{display:flex;justify-content:center;align-items:flex-start;gap:18px;margin:10px 0 14px}
+body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-panel{flex:0 0 400px;max-width:400px}
+body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-panel-title{font:700 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#21313e;margin:0 0 6px}
+body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-pair .etb-frq-graph{width:400px!important;height:400px!important;max-width:100%;margin:0;display:block}
+@media(max-width:900px){body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-pair{flex-direction:column;align-items:center}body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-panel{flex-basis:auto;width:400px;max-width:100%}body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-pair .etb-frq-graph{margin:0 auto}}
 </style>
