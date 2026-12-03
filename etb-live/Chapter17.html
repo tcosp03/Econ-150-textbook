@@ -766,7 +766,7 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
     function normalizeGraph(g){if(g&&Array.isArray(g))return {strokes:[],labels:[],shades:[]};return g||{strokes:[],labels:[],shades:[]};}
     function graphMarkup(graph,gdata,locked){
       var labels=[];graph.pieces.forEach(function(x){if(x[0]!=="axes")labels.push('<button type="button" class="etb-frq-graph-tool" data-graph-tool="label" data-graph-label="'+esc(x[1])+'"'+(locked?' disabled':'')+'>Place '+esc(x[1])+'</button>');});
-      return '<div class="etb-frq-graph-wrap"><div class="etb-frq-graph-instruction"><strong>Interactive graph:</strong> Draw your curves or lines, then place the required labels on the graph.</div><canvas id="etb-frq-canvas" class="etb-frq-graph" width="520" height="520" aria-label="Interactive economics graph"></canvas><p class="etb-frq-graph-status">Choose a tool, then use the graph.</p><div class="etb-frq-graph-tools"><button type="button" class="etb-frq-graph-tool" data-graph-tool="line"'+(locked?' disabled':'')+'>Draw line</button><button type="button" class="etb-frq-graph-tool" data-graph-tool="shade"'+(locked?' disabled':'')+'>Shade area</button>'+labels.join("")+'<button type="button" class="etb-frq-graph-tool" data-graph-tool="undo"'+(locked?' disabled':'')+'>Undo</button><button type="button" class="etb-frq-graph-tool" data-graph-tool="clear"'+(locked?' disabled':'')+'>Clear drawing</button></div></div>';
+      return '<div class="etb-frq-graph-wrap"><div class="etb-frq-graph-instruction"><strong>Interactive graph:</strong> Draw your curves or lines, then place the required labels on the graph.</div><canvas id="etb-frq-canvas" class="etb-frq-graph" width="400" height="400" aria-label="Interactive economics graph"></canvas><p class="etb-frq-graph-status">Choose a tool, then use the graph.</p><div class="etb-frq-graph-tools"><button type="button" class="etb-frq-graph-tool" data-graph-tool="line"'+(locked?' disabled':'')+'>Draw line</button><button type="button" class="etb-frq-graph-tool" data-graph-tool="shade"'+(locked?' disabled':'')+'>Shade area</button>'+labels.join("")+'<button type="button" class="etb-frq-graph-tool" data-graph-tool="undo"'+(locked?' disabled':'')+'>Undo</button><button type="button" class="etb-frq-graph-tool" data-graph-tool="clear"'+(locked?' disabled':'')+'>Clear drawing</button></div></div>';
     }
     function drawGraph(canvas,gdata){
       var ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.strokeStyle="#dce7eb";ctx.lineWidth=1;
@@ -1244,4 +1244,9 @@ body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-tool:hover:not(:disabled){bo
 body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-tool:disabled{opacity:.65;cursor:default}
 body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-status{font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#5f7581;margin:4px 0 8px}
 body.ch17-view-practice #pp-frq-wrap .etb-frq-graph{display:block;width:520px;max-width:100%;height:auto;max-height:none;margin:0 auto;border:1px solid #dce7eb;border-radius:8px;background:#fff;touch-action:none}
+</style>
+
+<style id="experimental-ch17-frq-graph-final-size">
+body.ch17-view-practice #pp-frq-wrap .etb-frq-graph-wrap{border:0!important;background:transparent!important;padding:0!important}
+body.ch17-view-practice #pp-frq-wrap .etb-frq-graph{width:400px!important;height:400px!important;max-width:100%;margin:0 auto;display:block}
 </style>
