@@ -1,7 +1,7 @@
 /* Extracted from Chapter17.html to keep rawGit previews within output limits. */
 
 /* Original inline script block 1 */
-
+try {
 (function(){
   const tabs=Array.from(document.querySelectorAll(".etb-ext-tabs [role=tab]"));
   if(!tabs.length)return;
@@ -31,8 +31,12 @@
 })();
 
 
-/* Original inline script block 2 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 1 failed", error);
+}
+/* Original inline script block 2 */
+try {
 (function () {
   if (window.ppHost) return; window.ppHost = true;
   var KEY = "pp-frq-open:econ-150-ch17:experimental";
@@ -70,14 +74,28 @@
 })();
 
 
+
+} catch (error) {
+  console.error("Chapter 17 script block 2 failed", error);
+}
 /* Original inline script block 3 */
+try {
 (function () { var pg = document.getElementById('etb-pg'); if (pg) { window.addEventListener('scroll', function () { var d = document.documentElement; var pct = (d.scrollTop || document.body.scrollTop) / ((d.scrollHeight - d.clientHeight) || 1); pg.style.width = Math.min(100, pct * 100) + '%'; }, { passive: true }); } document.querySelectorAll('.etb-flip').forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('flipped'); }); c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flipped'); } }); }); document.querySelectorAll('.etb-ak-item').forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); var isOpen = el.classList.contains('ak-open'); document.querySelectorAll('.etb-ak-item.ak-open').forEach(function (a) { a.classList.remove('ak-open'); }); if (!isOpen) el.classList.add('ak-open'); }); }); document.querySelectorAll('[data-tip]').forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); var isOpen = el.classList.contains('tip-open'); document.querySelectorAll('[data-tip].tip-open').forEach(function (t) { t.classList.remove('tip-open'); }); if (!isOpen) el.classList.add('tip-open'); }); }); document.addEventListener('click', function () { document.querySelectorAll('.etb-ak-item.ak-open').forEach(function (a) { a.classList.remove('ak-open'); }); document.querySelectorAll('[data-tip].tip-open').forEach(function (t) { t.classList.remove('tip-open'); }); }); document.querySelectorAll('.etb-exam').forEach(function (box) { var tabs = box.querySelectorAll('.etb-exam-tab'); var panels = box.querySelectorAll('.etb-exam-panel'); tabs.forEach(function (t) { t.addEventListener('click', function () { var i = t.getAttribute('data-i'); tabs.forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-i') === i); }); panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-i') === i); }); }); }); });})();
 
+
+} catch (error) {
+  console.error("Chapter 17 script block 3 failed", error);
+}
 /* Original inline script block 4 */
+try {
 (function () { if (window.etbFitPops) return; window.etbFitPops = true; function limits(el) { var b = (el.closest('.etb') || document.documentElement).getBoundingClientRect(); var vw = document.documentElement.clientWidth; return [Math.max(b.left, 0) + 8, Math.min(b.right, vw) - 8]; } function shift(l, r, lim) { if (l < lim[0]) return lim[0] - l; if (r > lim[1]) return Math.max(lim[1] - r, lim[0] - l); return 0; } function fitPop(item) { var p = item.querySelector('.etb-ak-pop'); if (!p) return; p.style.setProperty('--ak-shift', '0px'); if (!item.classList.contains('ak-open')) return; var r = p.getBoundingClientRect(); p.style.setProperty('--ak-shift', shift(r.left, r.right, limits(item)) + 'px'); } function fitTip(el) { var cs = getComputedStyle(el, '::after'); var w = (parseFloat(cs.width) || 230) + (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0); var r = el.getBoundingClientRect(); var c = (r.left + r.right) / 2; el.style.setProperty('--tip-shift', shift(c - w / 2, c + w / 2, limits(el)) + 'px'); } function fitOpen() { document.querySelectorAll('.etb-ak-item').forEach(fitPop); } function onTip(e) { var t = e.target && e.target.closest && e.target.closest('[data-tip]'); if (t) fitTip(t); } document.addEventListener('click', function (e) { onTip(e); requestAnimationFrame(fitOpen); }, true); document.addEventListener('mouseover', onTip, true); document.addEventListener('focusin', onTip, true); window.addEventListener('resize', fitOpen);})();
 
-/* Original inline script block 5 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 4 failed", error);
+}
+/* Original inline script block 5 */
+try {
 (function () {
   function closeAll(keep) {
     document.querySelectorAll('[data-tip].tip-open').forEach(function (t) { if (t !== keep) t.classList.remove('tip-open'); });
@@ -106,17 +124,36 @@
 })();
 
 
+
+} catch (error) {
+  console.error("Chapter 17 script block 5 failed", error);
+}
 /* Original inline script block 6 */
+try {
 (function(){var fill=document.getElementById("etb-overall-fill"),percent=document.getElementById("etb-overall-percent"),key="pp:econ-150-ch17:1",requirements={c1:{1:10,2:5},c2:{1:10,2:5},c3:{1:10,2:5,3:3},c4:{1:10,2:5,3:3},c5:{1:10,2:5}},conceptTotal=81,frqKeys=["pp:econ-150-ch17:frq-v2:experimental","pp:econ-150-ch17:frq-v2"];function read(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}}function update(){var s=read(key),cs=s.concepts||{},earned=0;Object.keys(requirements).forEach(function(id){var c=cs[id]||{},attempts=c.counts||{};Object.keys(requirements[id]).forEach(function(t){earned+=Math.min(Number(attempts[t]||0),requirements[id][t])})});var frqAttempted=frqKeys.some(function(k){var frq=read(k);return!!(frq.frqAttempted||frq.attempted||(frq.responses&&frq.responses.some(function(r){return r&&r.submitted})))}),regularTotal=conceptTotal+1,regularPct=Math.round((earned+(frqAttempted?1:0))/regularTotal*100),ready=s.ready||{},streak=Math.min(Number(ready.streak)||0,5),readinessPct=Math.round((streak+(frqAttempted?1:0))/6*100),pct=Math.max(regularPct,readinessPct);fill.style.width=pct+"%";percent.textContent=pct+"%"}update();window.addEventListener("storage",update);window.setInterval(update,1000)})();
 
+
+} catch (error) {
+  console.error("Chapter 17 script block 6 failed", error);
+}
 /* Original inline script block 7 */
+try {
 (function(){var b=document.getElementById("etb-homework-instructions-toggle"),p=document.getElementById("etb-homework-instructions");if(!b||!p)return;function o(v){p.classList.toggle("open",v);p.setAttribute("aria-hidden",String(!v));b.setAttribute("aria-expanded",String(v))}b.onclick=function(){o(!p.classList.contains("open"))};document.addEventListener("click",function(e){if(!p.contains(e.target)&&e.target!==b)o(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")o(false)})})()
 
+
+} catch (error) {
+  console.error("Chapter 17 script block 7 failed", error);
+}
 /* Original inline script block 8 */
+try {
 (function(){var c=document.getElementById("etb-dashboard-card"),t=document.getElementById("etb-dashboard-toggle");if(!c||!t)return;function o(v){c.classList.toggle("open",v);c.setAttribute("aria-hidden",String(!v));t.setAttribute("aria-expanded",String(v))}t.onclick=function(){o(!c.classList.contains("open"))};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&c.classList.contains("open"))o(false)})})()
 
-/* Original inline script block 9 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 8 failed", error);
+}
+/* Original inline script block 9 */
+try {
 (function(){
   var overlay=document.getElementById("etb-panini-overlay"),openBtn=document.getElementById("etb-panini-toggle"),closeBtn=document.getElementById("etb-panini-close");
   if(!overlay||!openBtn)return;
@@ -135,8 +172,12 @@
 })();
 
 
-/* Original inline script block 10 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 9 failed", error);
+}
+/* Original inline script block 10 */
+try {
 (function(){
   function setupChapter17Layout(){
     var concepts=document.querySelectorAll(".etb-concept");
@@ -157,8 +198,12 @@
 })();
 
 
-/* Original inline script block 11 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 10 failed", error);
+}
+/* Original inline script block 11 */
+try {
 (function(){
   function setupSidebarToggle(){
     var button=document.querySelector(".chapter17-menu-toggle");
@@ -177,8 +222,12 @@
 })();
 
 
-/* Original inline script block 12 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 11 failed", error);
+}
+/* Original inline script block 12 */
+try {
 (function(){
   function setupRightRailToggle(){
     var button=document.querySelector(".chapter17-right-toggle");
@@ -197,8 +246,12 @@
 })();
 
 
-/* Original inline script block 13 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 12 failed", error);
+}
+/* Original inline script block 13 */
+try {
 (function(){
   function setupChapterViews(){
     var practiceView=document.getElementById("chapter17-practice-view");
@@ -244,8 +297,12 @@
 })();
 
 
-/* Original inline script block 14 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 13 failed", error);
+}
+/* Original inline script block 14 */
+try {
 (function(){
   function setupPracticeFrq(){
     var wrap=document.getElementById("pp-frq-wrap"),content=document.getElementById("etb-frq-content");
@@ -349,8 +406,12 @@
 })();
 
 
-/* Original inline script block 15 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 14 failed", error);
+}
+/* Original inline script block 15 */
+try {
 (function(){
   function placePanini(){
     var panini=document.getElementById("etb-panini-toggle");
@@ -364,8 +425,12 @@
 })();
 
 
-/* Original inline script block 16 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 15 failed", error);
+}
+/* Original inline script block 16 */
+try {
 (function(){
   var placeholder=null;
   function syncPracticeBar(){
@@ -391,8 +456,12 @@
 })();
 
 
-/* Original inline script block 17 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 16 failed", error);
+}
+/* Original inline script block 17 */
+try {
 (function(){
   function placePaniniToRightOfSidebarButton(){
     var panini=document.getElementById("etb-panini-toggle");
@@ -409,8 +478,12 @@
 })();
 
 
-/* Original inline script block 18 */
 
+} catch (error) {
+  console.error("Chapter 17 script block 17 failed", error);
+}
+/* Original inline script block 18 */
+try {
 (function(){
   function alignFrq(){
     var frq=document.getElementById("pp-frq-wrap");
@@ -448,3 +521,7 @@
 })();
 
 
+
+} catch (error) {
+  console.error("Chapter 17 script block 18 failed", error);
+}
