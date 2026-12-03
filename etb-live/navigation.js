@@ -106,7 +106,7 @@
       ".etb-nav-unit{padding:7px 12px 4px;color:#1a3a5c;font:700 12px/1.2 Arial,sans-serif}",
       ".etb-nav-option{display:block;width:100%;padding:5px 12px;border:0;background:#fff;color:#1a3a5c;font:400 12px/1.2 Arial,sans-serif;text-align:left;cursor:pointer}",
       ".etb-nav-option:hover,.etb-nav-option:focus{background:#eef4fb;outline:none}",
-      "@media(max-width:760px){.etb-nav-custom{flex:0 0 180px}.etb-nav-select-button{width:180px;height:32px;font-size:11px}.etb-nav-select-menu{width:180px}.etb-nav-unit{font-size:11px}.etb-nav-option{font-size:11px;padding:5px 8px}}"
+      "@media(max-width:760px){.etb-nav-custom{flex:0 0 140px}.etb-nav-select-button{width:140px;height:32px;font-size:11px;padding-left:7px;padding-right:7px}.etb-nav-select-menu{width:140px}.etb-nav-unit{font-size:11px}.etb-nav-option{font-size:11px;padding:5px 8px}}"
     ].join("");
     document.head.appendChild(style);
 

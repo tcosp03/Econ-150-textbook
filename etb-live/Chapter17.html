@@ -897,7 +897,34 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
   }
 }
 </style>
-</body>
+<style id="chapter17-mobile-layout-fix">
+@media(max-width:820px){
+  body{padding-top:66px!important}
+  .chapter17-topbar{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:0!important;
+    z-index:10003!important;
+    min-height:58px!important;
+    height:auto!important;
+    padding:10px 12px!important;
+    flex-wrap:nowrap!important;
+    overflow:hidden!important;
+  }
+  .chapter17-topbar nav{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    gap:10px!important;
+    overflow-x:auto!important;
+    white-space:nowrap!important;
+    scrollbar-width:none!important;
+  }
+  .chapter17-topbar nav::-webkit-scrollbar{display:none}
+  .chapter17-topbar nav a,
+  .chapter17-topbar nav button{flex:0 0 auto}
+}
+</style></body>
 </html>
 
 <style>
