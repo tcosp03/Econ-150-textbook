@@ -110,6 +110,16 @@
     ].join("");
     document.head.appendChild(style);
 
+    // Reader Preferences is loaded once from the shared navigation so the
+    // same controls and saved settings work on every textbook page.
+    if (!document.querySelector('link[data-etb-reader-preferences]')) {
+      var preferencesStyles = document.createElement("link");
+      preferencesStyles.rel = "stylesheet";
+      preferencesStyles.href = "assets/reader-preferences.css";
+      preferencesStyles.setAttribute("data-etb-reader-preferences", "true");
+      document.head.appendChild(preferencesStyles);
+    }
+
     var previous = index > 0
       ? '<a href="' + chapters[index - 1].file + '" aria-label="Go to ' + chapters[index - 1].label + '">← Previous</a>'
       : '<span class="etb-nav etb-nav-disabled" aria-disabled="true">← Previous</span>';
@@ -124,7 +134,9 @@
       '<div class="etb-nav-custom" aria-label="Jump to a chapter">' +
       '<button type="button" class="etb-nav-select-button placeholder" aria-expanded="false" aria-controls="etb-nav-menu">Jump to a Chapter <span class="etb-nav-select-chevron" aria-hidden="true"></span></button>' +
       '<div id="etb-nav-menu" class="etb-nav-select-menu" role="menu">' + makeCustomOptions() + '</div>' +
-      '</div>' + next + '</div>';
+      '</div>' +
+      '<button type="button" class="etb-reader-preferences-trigger" aria-haspopup="dialog" aria-controls="etb-reader-preferences">Reader Preferences</button>' +
+      next + '</div>';
     var picker = nav.querySelector(".etb-nav-custom");
     var trigger = nav.querySelector(".etb-nav-select-button");
     var menu = nav.querySelector(".etb-nav-select-menu");
@@ -158,6 +170,12 @@
       new ResizeObserver(reserveNavSpace).observe(nav);
     }
     window.addEventListener("resize", reserveNavSpace);
+
+    var preferencesScript = document.createElement("script");
+    preferencesScript.src = "assets/reader-preferences.js";
+    preferencesScript.defer = true;
+    preferencesScript.setAttribute("data-etb-reader-preferences", "true");
+    document.body.appendChild(preferencesScript);
   }
 
   if (document.readyState === "loading") {
