@@ -1518,3 +1518,19 @@ body.ch17-view-textbook #pp-frq-wrap .pp-frq-dropdown{width:100%!important;box-s
   }
 }
 </style>
+
+<style id="experimental-ch17-practice-homework-instructions-position">
+/* Practice view: keep Homework Instructions below the fixed progress bar. */
+@media (min-width: 821px) {
+  body.ch17-view-practice .etb-homework-instructions {
+    top: 120px !important;
+    max-height: calc(100vh - 140px) !important;
+  }
+}
+@media (max-width: 820px) {
+  body.ch17-view-practice .etb-homework-instructions {
+    top: 105px !important;
+    max-height: calc(100vh - 125px) !important;
+  }
+}
+</style>
