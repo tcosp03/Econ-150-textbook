@@ -84,10 +84,10 @@ function loadBank(spec){
  return bankCache[spec.id];
 }
 function tiersFor(c){return[1,2,3].filter(function(t){return(c.activities||[]).some(function(a){return Number(a.tier)===t})})}
-function tier(cs,t){var c=Number(cs&&cs.mixCounts&&cs.mixCounts[t]||0);return{attempted:c,goal:goals[t],pct:Math.min(100,Math.round(c/goals[t]*100)),complete:c>=goals[t]}}
+function tier(cs,t){var c=Number(cs&&cs.counts&&cs.counts[t]||0);return{attempted:c,goal:goals[t],pct:Math.min(100,Math.round(c/goals[t]*100)),complete:c>=goals[t]}}
 function conceptProgress(spec,c){
- var S=read(spec.storageKey||("pp:"+spec.id+":1")),cs=S.concepts&&S.concepts[c.id]||{},ts=tiersFor(c),mix=cs.mixCounts||{},required=0,attempted=0;
- ts.forEach(function(t){required+=goals[t];attempted+=Math.min(Number(mix[t]||0),goals[t]);});
+ var S=read(spec.storageKey||("pp:"+spec.id+":1")),cs=S.concepts&&S.concepts[c.id]||{},ts=tiersFor(c),attempts=cs.counts||{},required=0,attempted=0;
+ ts.forEach(function(t){required+=goals[t];attempted+=Math.min(Number(attempts[t]||0),goals[t]);});
  return{pct:required?Math.round(attempted/required*100):0,tiers:ts,hasMastery:required>0,attempted:attempted,goal:required};
 }
 function detailCard(spec,c){
