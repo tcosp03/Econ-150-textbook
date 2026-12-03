@@ -84,7 +84,7 @@ function loadBank(spec){
  return bankCache[spec.id];
 }
 function tiersFor(c){return[1,2,3].filter(function(t){return(c.activities||[]).some(function(a){return Number(a.tier)===t})})}
-function tier(cs,t){var c=Number(cs&&cs.mixedCorrect&&cs.mixedCorrect[t]||0);return{correct:c,goal:goals[t],pass:pass[t],pct:Math.min(100,Math.round(c/goals[t]*100)),complete:c>=pass[t]}}
+function tier(cs,t){var c=Number(cs&&cs.correct&&cs.correct[t]||0);return{correct:c,goal:goals[t],pass:pass[t],pct:Math.min(100,Math.round(c/goals[t]*100)),complete:c>=pass[t]}}
 function conceptProgress(spec,c){
  var S=read(spec.storageKey||("pp:"+spec.id+":1")),cs=S.concepts&&S.concepts[c.id]||{},ts=tiersFor(c);
  /* Overall mastery is intentionally restricted to Tier 3 (exam-level)
@@ -150,7 +150,7 @@ function render(){
   if(scope==="chapter"){title.textContent=currentSpec.label.replace(/^Chapter 17: /,"");heading.textContent="Major concepts";note.textContent="Detailed tier progress for this chapter.";document.getElementById("concept-count").textContent=total+" concepts"}
   else if(scope==="unit"){title.textContent="Unit Dashboard";heading.textContent="Chapter concepts";note.textContent=currentSpec.unit+" · overall progress by concept.";document.getElementById("concept-count").textContent=total+" chapters"}
   else{title.textContent="Textbook Dashboard";heading.textContent="Chapter progress";note.textContent="Overall progress for each chapter with current practice data.";document.getElementById("concept-count").textContent=total+" chapters"}
-  var status=document.getElementById("overall-status"),rs=document.getElementById("readiness-status");status.classList.toggle("ready",total>0&&complete===total);rs.textContent=total>0&&complete===total?"Complete":(complete+" of "+total+" complete");
+  var readyBank=null;items.forEach(function(item){if(item.spec.id===currentSpec.id)readyBank=item.bank});var readyState=read(currentSpec.storageKey).ready||{},readyNeed=readyBank&&readyBank.readiness&&readyBank.readiness.streak||5,readyComplete=!!readyState.unlocked;var status=document.getElementById("overall-status"),rs=document.getElementById("readiness-status");status.classList.toggle("ready",readyComplete);rs.textContent=readyComplete?"Complete":((Number(readyState.streak)||0)+" of "+readyNeed+" complete");
  });
 }
 document.querySelectorAll("[data-scope]").forEach(function(b){b.onclick=function(){scope=b.getAttribute("data-scope");document.querySelectorAll("[data-scope]").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});render()}});
