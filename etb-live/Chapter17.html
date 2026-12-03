@@ -1213,11 +1213,14 @@ body.ch17-view-practice #pp-frq-wrap .etb-frq-review-item:hover{background:#eef5
 <style id="experimental-ch17-frq-alignment-final">body.ch17-view-practice #pp-frq-wrap{width:calc(100% - 128px)!important;max-width:none!important;margin-top:-48px!important;margin-left:auto!important;margin-right:auto!important}body.ch17-view-practice #chapter17-practice-view .pp-ready{margin-bottom:0!important}@media(max-width:820px){body.ch17-view-practice #pp-frq-wrap{width:100%!important}}</style><script id="experimental-ch17-frq-measured-alignment">
 (function(){
   function alignFrq(){
-    if(!document.body.classList.contains("ch17-view-practice"))return;
+    var frq=document.getElementById("pp-frq-wrap");
+    if(!document.body.classList.contains("ch17-view-practice")){
+      if(frq){["width","max-width","margin-left","margin-right","margin-top"].forEach(function(prop){frq.style.removeProperty(prop);});}
+      return;
+    }
     var practice=document.getElementById("chapter17-practice-view");
     var readiness=document.querySelector("#chapter17-practice-view .pp-ready");
     var concepts=document.querySelectorAll("#chapter17-practice-view .pp-panel");
-    var frq=document.getElementById("pp-frq-wrap");
     if(!practice||!readiness||!frq||!concepts[2])return;
     var rr=readiness.getBoundingClientRect(),pr=practice.getBoundingClientRect(),cr=concepts[2].getBoundingClientRect(),fr=frq.getBoundingClientRect();
     var visible={left:rr.left,top:rr.top,width:rr.width,bottom:rr.bottom};
@@ -1464,4 +1467,9 @@ body.ch17-view-textbook #pp-frq-wrap .pp-frq-dropdown-single-title{font-family:s
 
 <style id="experimental-ch17-frq-submit-dark-blue">
 body.ch17-view-practice #pp-frq-wrap .etb-frq-action,body.ch17-view-textbook #pp-frq-wrap .etb-frq-action{background:#26323f!important;border-color:#26323f!important}
+</style>
+
+<style id="experimental-ch17-frq-textbook-column-lock">
+body.ch17-view-textbook #pp-frq-wrap{width:100%!important;max-width:100%!important;margin:2rem 0!important;box-sizing:border-box!important}
+body.ch17-view-textbook #pp-frq-wrap .pp-frq-dropdown{width:100%!important;box-sizing:border-box!important}
 </style>
