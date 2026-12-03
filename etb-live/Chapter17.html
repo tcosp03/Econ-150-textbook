@@ -861,7 +861,35 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupPracticeFrq);else setupPracticeFrq();
 })();
-</script></body>
+</script>
+<style id="experimental-ch17-homework-dashboard-textbook-height">
+/* Textbook tab: keep the Homework Progress dashboard at the requested fixed height. */
+@media (min-width: 821px) {
+  body.ch17-view-textbook .etb-dashboard-card {
+    top: 48px !important;
+    bottom: auto !important;
+    height: 350px !important;
+    max-height: 350px !important;
+  }
+  body.ch17-view-textbook .etb-dashboard-card iframe {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+}
+@media (max-width: 820px) {
+  body.ch17-view-textbook .etb-dashboard-card {
+    top: 42px !important;
+    bottom: auto !important;
+    height: 350px !important;
+    max-height: 350px !important;
+  }
+  body.ch17-view-textbook .etb-dashboard-card iframe {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+}
+</style>
+</body>
 </html>
 
 <style>
