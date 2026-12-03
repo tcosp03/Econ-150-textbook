@@ -1502,3 +1502,19 @@ body.ch17-view-textbook #pp-frq-wrap{width:100%!important;max-width:100%!importa
 body.ch17-view-textbook #pp-frq-wrap .pp-frq-dropdown{width:100%!important;box-sizing:border-box!important}
 </style>
 
+
+<style id="experimental-ch17-practice-dashboard-position">
+/* Practice view: keep the dashboard below the fixed Homework Progress bar. */
+@media (min-width: 821px) {
+  body.ch17-view-practice .etb-dashboard-card {
+    top: 106px !important;
+    bottom: auto !important;
+  }
+}
+@media (max-width: 820px) {
+  body.ch17-view-practice .etb-dashboard-card {
+    top: 94px !important;
+    bottom: auto !important;
+  }
+}
+</style>
