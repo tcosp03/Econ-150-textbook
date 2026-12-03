@@ -1145,13 +1145,19 @@ body.ch17-view-practice #pp-frq-wrap .etb-frq-review-item:hover{background:#eef5
     var frq=document.getElementById("pp-frq-wrap");
     if(!practice||!readiness||!frq||!concepts[2])return;
     var rr=readiness.getBoundingClientRect(),pr=practice.getBoundingClientRect(),cr=concepts[2].getBoundingClientRect(),fr=frq.getBoundingClientRect();
-    if(!rr.width||!fr.width)return;
-    frq.style.setProperty("width",rr.width+"px","important");
-    frq.style.setProperty("max-width",rr.width+"px","important");
-    frq.style.setProperty("margin-left",(rr.left-pr.left)+"px","important");
+    var visible={left:rr.left,top:rr.top,width:rr.width,bottom:rr.bottom};
+    var frame=readiness.querySelector("iframe");
+    try{
+      var inner=frame&&frame.contentDocument&&(frame.contentDocument.querySelector("#pp-root > .pp-panel")||frame.contentDocument.querySelector(".pp-panel"));
+      if(inner&&frame){var ir=inner.getBoundingClientRect(),framer=frame.getBoundingClientRect();visible={left:framer.left+ir.left,top:framer.top+ir.top,width:ir.width,bottom:framer.top+ir.bottom};}
+    }catch(e){}
+    if(!visible.width||!fr.width)return;
+    frq.style.setProperty("width",visible.width+"px","important");
+    frq.style.setProperty("max-width",visible.width+"px","important");
+    frq.style.setProperty("margin-left",(visible.left-pr.left)+"px","important");
     frq.style.setProperty("margin-right","0px","important");
     var targetGap=84;
-    var currentGap=fr.top-rr.bottom;
+    var currentGap=fr.top-visible.bottom;
     var currentMargin=parseFloat(getComputedStyle(frq).marginTop)||0;
     var adjustedMargin=currentMargin+(targetGap-currentGap);
     if(Math.abs(targetGap-currentGap)>0.5)frq.style.setProperty("margin-top",adjustedMargin+"px","important");
