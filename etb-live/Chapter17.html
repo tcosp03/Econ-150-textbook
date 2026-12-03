@@ -857,7 +857,7 @@ body.ch17-view-practice #pp-frq-wrap #pp-frq-early:hover{background:#12566a!impo
     load();render();
     window.addEventListener("beforeunload",save);
     window.setInterval(function(){var ready=eligible(),launched=wrap.classList.contains("practice-frq-open");wrap.classList.toggle("practice-frq-available",ready||launched);},1000);
-    function eligible(){var data={};try{data=JSON.parse(localStorage.getItem("pp:econ-150-ch17:1")||"{}")}catch(e){}var concepts=data.concepts||{};return ["c1","c2","c3","c4","c5"].every(function(id){var c=concepts[id]||{},correct=c.correct||{};return Number(correct[1]||0)>=8&&Number(correct[2]||0)>=4&&Number(correct[3]||0)>=2;});}
+    function eligible(){var data={};try{data=JSON.parse(localStorage.getItem("pp:econ-150-ch17:1")||"{}")}catch(e){}var concepts=data.concepts||{},requirements={c1:{1:10,2:5},c2:{1:10,2:5},c3:{1:10,2:5,3:3},c4:{1:10,2:5,3:3},c5:{1:10,2:5}};return Object.keys(requirements).every(function(id){var mix=(concepts[id]||{}).mixCounts||{};return Object.keys(requirements[id]).every(function(t){return Number(mix[t]||0)>=requirements[id][t];});});}
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupPracticeFrq);else setupPracticeFrq();
 })();
