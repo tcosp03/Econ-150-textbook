@@ -25,7 +25,13 @@
     document.documentElement.style.setProperty("--etb-reader-size", state.size + "px");
     document.documentElement.style.setProperty("--etb-reader-line-height", state.highVisibility ? "1.9" : "1.85");
     document.documentElement.style.setProperty("--etb-reader-letter-spacing", state.highVisibility ? ".025em" : "normal");
-    var font = state.highVisibility ? "Arial, Trebuchet MS, sans-serif" : (state.font === "serif" ? "Georgia, Times New Roman, serif" : state.font === "sans" ? "Arial, sans-serif" : "");
+    var fonts = {
+      times: "'Times New Roman', Times, serif",
+      courier: "Courier, 'Courier New', monospace",
+      calibri: "Calibri, Arial, sans-serif",
+      comic: "'Comic Sans MS', 'Comic Sans', cursive"
+    };
+    var font = state.highVisibility ? "Arial, Trebuchet MS, sans-serif" : (fonts[state.font] || "");
     if (font) document.documentElement.style.setProperty("--etb-reader-font", font);
     else document.documentElement.style.removeProperty("--etb-reader-font");
   }
@@ -43,7 +49,7 @@
       '<div class="etb-reader-preferences-body">',
       '<h3 class="etb-reader-preferences-section-title">Display</h3>',
       '<div class="etb-reader-preferences-field"><label for="etb-reader-size">Text Size</label><div class="etb-reader-preferences-size-row"><span class="etb-reader-preferences-size-small">Aa</span><input id="etb-reader-size" type="range" min="12" max="26" step="1" value="18" aria-label="Text size"><span class="etb-reader-preferences-size-value" id="etb-reader-size-value">18 px</span></div></div>',
-      '<div class="etb-reader-preferences-field"><label for="etb-reader-font">Font</label><select class="etb-reader-preferences-select" id="etb-reader-font"><option value="default">Default Font</option><option value="serif">Serif</option><option value="sans">Sans Serif</option></select></div>',
+      '<div class="etb-reader-preferences-field"><label for="etb-reader-font">Font</label><select class="etb-reader-preferences-select" id="etb-reader-font"><option value="default">Default Font</option><option value="times">Times New Roman</option><option value="courier">Courier</option><option value="calibri">Calibri</option><option value="comic">Comic Sans MS</option></select></div>',
       '<div class="etb-reader-preferences-field"><span class="etb-reader-preferences-label">Mode</span><div class="etb-reader-preferences-modes" role="group" aria-label="Reading mode"><button type="button" class="etb-reader-preferences-mode" data-mode="day">Day</button><button type="button" class="etb-reader-preferences-mode" data-mode="night">Night</button><button type="button" class="etb-reader-preferences-mode" data-mode="sepia">Sepia</button><button type="button" class="etb-reader-preferences-mode" data-mode="cyan">Cyan</button></div></div>',
       '<label class="etb-reader-preferences-high-visibility"><input id="etb-reader-high-visibility" type="checkbox"><span><strong>High visibility for dyslexia</strong><span>Uses a clearer sans-serif font, increased spacing, stronger contrast, and simpler visual presentation.</span></span></label>',
       '</div></div>'

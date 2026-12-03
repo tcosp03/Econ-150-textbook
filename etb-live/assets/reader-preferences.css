@@ -10,7 +10,8 @@
   align-items: center;
   justify-content: center;
   min-height: 34px;
-  padding: 0 11px;
+  width: 42px;
+  padding: 0 9px;
   border: 1px solid #d6e0e8;
   border-radius: 6px;
   color: #1a3a5c;
@@ -31,7 +32,8 @@
 @media (max-width: 760px) {
   .etb-reader-preferences-trigger {
     min-height: 32px;
-    padding: 0 8px;
+    width: 38px;
+    padding: 0 7px;
     font-size: 11px;
   }
 }
@@ -42,8 +44,8 @@
   z-index: 2500;
   display: none;
   align-items: flex-start;
-  justify-content: center;
-  padding: 28px 16px;
+  justify-content: flex-end;
+  padding: 58px 0 var(--etb-nav-height, 60px);
   overflow-y: auto;
   background: rgba(17, 32, 45, .5);
   font-family: Arial, sans-serif;
@@ -53,13 +55,18 @@
 
 .etb-reader-preferences-dialog {
   position: relative;
-  width: min(680px, 100%);
-  margin: 0 auto;
-  border-radius: 6px;
+  width: 348px;
+  min-height: calc(100vh - 118px);
+  margin: 0;
+  border-radius: 0;
   background: #fff;
   color: #242424;
   box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
-  overflow: hidden;
+  overflow-y: auto;
+}
+
+@media (max-width: 1180px) and (min-width: 821px) {
+  .etb-reader-preferences-dialog { width: 282px; }
 }
 
 .etb-reader-preferences-header {
@@ -218,7 +225,7 @@ body.etb-reader-high-visibility .etb-photo-credit { display: none !important; }
 
 @media (max-width: 620px) {
   .etb-reader-preferences-overlay { padding: 0; }
-  .etb-reader-preferences-dialog { min-height: 100%; border-radius: 0; }
+  .etb-reader-preferences-dialog { width: 100%; min-height: 100%; border-radius: 0; }
   .etb-reader-preferences-header { padding: 0 20px; }
   .etb-reader-preferences-title { font-size: 24px; }
   .etb-reader-preferences-body { padding: 24px 20px 30px; }

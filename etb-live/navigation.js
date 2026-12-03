@@ -135,7 +135,7 @@
       '<button type="button" class="etb-nav-select-button placeholder" aria-expanded="false" aria-controls="etb-nav-menu">Jump to a Chapter <span class="etb-nav-select-chevron" aria-hidden="true"></span></button>' +
       '<div id="etb-nav-menu" class="etb-nav-select-menu" role="menu">' + makeCustomOptions() + '</div>' +
       '</div>' +
-      '<button type="button" class="etb-reader-preferences-trigger" aria-haspopup="dialog" aria-controls="etb-reader-preferences">Reader Preferences</button>' +
+      '<button type="button" class="etb-reader-preferences-trigger" aria-label="Reader Preferences" title="Reader Preferences" aria-haspopup="dialog" aria-controls="etb-reader-preferences">Aa</button>' +
       next + '</div>';
     var picker = nav.querySelector(".etb-nav-custom");
     var trigger = nav.querySelector(".etb-nav-select-button");
