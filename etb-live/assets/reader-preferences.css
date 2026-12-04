@@ -213,7 +213,6 @@ body.etb-reader-mode-night .etb .pp-panel .pp-own a {
 }
 
 /* The interactive externalities table uses light cells in both themes. */
-body.etb-reader-mode-night .etb .etb-ext-tabs button:not(.active),
 body.etb-reader-mode-night .etb table.etb-ext-grid,
 body.etb-reader-mode-night .etb table.etb-ext-grid caption,
 body.etb-reader-mode-night .etb table.etb-ext-grid thead,
@@ -230,6 +229,9 @@ body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-positive,
 body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-negative {
   color: #17324d !important;
 }
+body.etb-reader-mode-night .etb .etb-ext-tabs button:not(.active) {
+  color: #f3f5f7 !important;
+}
 body.etb-reader-mode-night .etb table.etb-ext-grid th,
 body.etb-reader-mode-night .etb table.etb-ext-grid td {
   background: #f7f9fa !important;
@@ -237,6 +239,10 @@ body.etb-reader-mode-night .etb table.etb-ext-grid td {
 }
 body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-positive { color: #176b4c !important; }
 body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-negative { color: #963c3c !important; }
+body.etb-reader-mode-night .etb .etb-ext-card,
+body.etb-reader-mode-night .etb .etb-ext-card * {
+  color: #17324d !important;
+}
 
 /* Keep resource examples and their graphs compact at normal desktop widths. */
 body.ch17-view-resources #chapter17-resources-view .etb-worked {
