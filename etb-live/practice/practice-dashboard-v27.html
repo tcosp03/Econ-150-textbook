@@ -46,6 +46,18 @@
 .dashboard-confetti{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}
 .dashboard-confetti-piece{position:absolute;top:auto;bottom:-18px;width:8px;height:13px;border-radius:1px;opacity:0;animation:dashboard-confetti-fall 1.45s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes dashboard-confetti-fall{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}}
+</style>
+<style>
+html.etb-night-dashboard body{background:#252b34;color:#f3f5f7}
+html.etb-night-dashboard .top h1,html.etb-night-dashboard .heading h2,html.etb-night-dashboard .concept-head h3,html.etb-night-dashboard .tier-name,html.etb-night-dashboard .summary-head,html.etb-night-dashboard .concept-summary-name{color:#f3f5f7}
+html.etb-night-dashboard .status{background:#36404c;color:#d7e1ea}
+html.etb-night-dashboard .instructions,html.etb-night-dashboard .concept,html.etb-night-dashboard .summary-chapter,html.etb-night-dashboard .empty{background:#303641;color:#f3f5f7;border-color:#596675}
+html.etb-night-dashboard .instructions strong,html.etb-night-dashboard .instructions li,html.etb-night-dashboard .concept-state,html.etb-night-dashboard .tier-name span:last-child,html.etb-night-dashboard .tier-note,html.etb-night-dashboard .summary-percent,html.etb-night-dashboard .dashboard-scope-note,html.etb-night-dashboard .aggregate-label,html.etb-night-dashboard .concept-summary-name span:last-child{color:#c8d1da}
+html.etb-night-dashboard .dashboard-tabs{border-bottom-color:#596675}
+html.etb-night-dashboard .dashboard-tabs button{color:#c8d1da}
+html.etb-night-dashboard .dashboard-tabs button[aria-selected="true"]{background:#364252;color:#f3f5f7}
+html.etb-night-dashboard .tier-bar,html.etb-night-dashboard .summary-bar{background:#4a5563}
+html.etb-night-dashboard .concept-summary-list{border-top-color:#4a5563}
 </style><body>
 <main class="dashboard" id="dashboard-root" data-scope="chapter">
 <header class="top"><h1 id="dashboard-title">Market Failures I: Externalities</h1><div class="status" id="overall-status">Readiness Check<small id="readiness-status">Incomplete</small></div></header>

@@ -34,6 +34,17 @@
     var font = state.highVisibility ? "Arial, Trebuchet MS, sans-serif" : (fonts[state.font] || "");
     if (font) document.documentElement.style.setProperty("--etb-reader-font", font);
     else document.documentElement.style.removeProperty("--etb-reader-font");
+    document.querySelectorAll(".etb-dashboard-card iframe").forEach(function (frame) {
+      function syncDashboardTheme() {
+        try {
+          if (frame.contentDocument && frame.contentDocument.documentElement) {
+            frame.contentDocument.documentElement.classList.toggle("etb-night-dashboard", state.mode === "night");
+          }
+        } catch (error) {}
+      }
+      frame.addEventListener("load", syncDashboardTheme);
+      syncDashboardTheme();
+    });
   }
 
   function modal() {

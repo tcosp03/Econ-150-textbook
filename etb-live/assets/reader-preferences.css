@@ -364,6 +364,63 @@ body.etb-reader-mode-night .etb-nav-select-button:hover { background: #364252 !i
 body.etb-reader-mode-night .etb-panini-header { background: #343d47 !important; }
 body.etb-reader-mode-night .etb-dashboard-card iframe { background: #252b34 !important; }
 
+/* Reader Settings card in Night mode. */
+body.etb-reader-mode-night .etb-reader-preferences-dialog,
+body.etb-reader-mode-night .etb-reader-preferences-body { background: #252b34 !important; color: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-header { background: #263d4a !important; color: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-title,
+body.etb-reader-mode-night .etb-reader-preferences-close,
+body.etb-reader-mode-night .etb-reader-preferences-control > label,
+body.etb-reader-mode-night .etb-reader-preferences-label,
+body.etb-reader-mode-night .etb-reader-preferences-accessibility strong { color: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-row { border-bottom-color: #4a5563 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-icon { background: #36404c !important; color: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-icon-eye-custom::before { background: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-icon-eye-custom::after { background: radial-gradient(circle, #f3f5f7 0 34%, #36404c 35% 61%, #f3f5f7 62% 100%) !important; }
+body.etb-reader-mode-night .etb-reader-preferences-select {
+  background: #303641 !important;
+  color: #f3f5f7 !important;
+  border-color: #8996a3 !important;
+}
+body.etb-reader-mode-night .etb-reader-preferences-select option { background: #303641 !important; color: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-size-value { color: #b9e3f0 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-description { color: #c8d1da !important; }
+body.etb-reader-mode-night .etb-reader-preferences-mode[data-mode="day"] .etb-reader-preferences-theme-swatch { background: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-switch span { background: #657383 !important; }
+body.etb-reader-mode-night .etb-reader-preferences-switch input:checked + span { background: #0da0bf !important; }
+
+/* Dark action buttons in the rail and bottom navigation. */
+body.etb-reader-mode-night .chapter17-right-toggle,
+body.etb-reader-mode-night .etb-reader-preferences-trigger,
+body.etb-reader-mode-night .etb-nav a,
+body.etb-reader-mode-night .etb-nav .etb-nav-rate,
+body.etb-reader-mode-night .etb-nav .etb-nav-report,
+body.etb-reader-mode-night .etb-dashboard-toggle,
+body.etb-reader-mode-night .etb-homework-instructions-toggle {
+  background: #303641 !important;
+  color: #f3f5f7 !important;
+  border-color: #667789 !important;
+}
+body.etb-reader-mode-night .chapter17-right-toggle:hover,
+body.etb-reader-mode-night .etb-reader-preferences-trigger:hover,
+body.etb-reader-mode-night .etb-nav a:hover,
+body.etb-reader-mode-night .etb-nav .etb-nav-rate:hover,
+body.etb-reader-mode-night .etb-nav .etb-nav-report:hover,
+body.etb-reader-mode-night .etb-homework-instructions-toggle:hover { background: #3d4a5a !important; }
+body.etb-reader-mode-night .chapter17-right-icon,
+body.etb-reader-mode-night .chapter17-right-icon i { border-color: #f3f5f7 !important; background-color: #f3f5f7 !important; }
+
+/* Homework Progress card and instructions. */
+body.etb-reader-mode-night .etb-dashboard-card,
+body.etb-reader-mode-night .etb-dashboard-card-head,
+body.etb-reader-mode-night .etb-homework-instructions {
+  background: #252b34 !important;
+  color: #f3f5f7 !important;
+  border-color: #596675 !important;
+}
+body.etb-reader-mode-night .etb-dashboard-card-head,
+body.etb-reader-mode-night .etb-homework-instructions h2 { color: #f3f5f7 !important; }
+
 /* Chapter top bar follows the selected Night theme. */
 body.etb-reader-mode-night .chapter17-topbar {
   background: #252b34 !important;
