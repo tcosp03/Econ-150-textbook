@@ -132,17 +132,36 @@
    The slider, select, theme buttons, and high-contrast toggle remain compact controls. */
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-title { font-size: 15px !important; }
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-close { font-size: 21px !important; }
-.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon {
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon.etb-reader-preferences-book-icon-custom {
   width: 30px !important;
   height: 23px !important;
-  border-width: 3px !important;
-  border-radius: 3px 3px 9px 9px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(#fff, #fff) 50% 4px / 3px 19px no-repeat !important;
+  transform: none !important;
 }
-.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon::after {
-  left: 12px !important;
-  top: -3px !important;
-  bottom: -3px !important;
-  border-width: 3px !important;
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon.etb-reader-preferences-book-icon-custom::before,
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon.etb-reader-preferences-book-icon-custom::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 3px !important;
+  width: 13px !important;
+  height: 19px !important;
+  border: 3px solid #fff !important;
+  background: transparent !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon.etb-reader-preferences-book-icon-custom::before {
+  left: 0 !important;
+  border-right: 0 !important;
+  border-radius: 10px 0 0 0 !important;
+  transform: skewY(10deg) !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon.etb-reader-preferences-book-icon-custom::after {
+  right: 0 !important;
+  left: auto !important;
+  border-left: 0 !important;
+  border-radius: 0 10px 0 0 !important;
+  transform: skewY(-10deg) !important;
 }
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-control > label,
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-label { font-size: 14px !important; }
@@ -344,6 +363,42 @@ body.etb-reader-mode-night .etb-nav-option:hover,
 body.etb-reader-mode-night .etb-nav-select-button:hover { background: #364252 !important; }
 body.etb-reader-mode-night .etb-panini-header { background: #343d47 !important; }
 body.etb-reader-mode-night .etb-dashboard-card iframe { background: #252b34 !important; }
+
+/* Chapter top bar follows the selected Night theme. */
+body.etb-reader-mode-night .chapter17-topbar {
+  background: #252b34 !important;
+  border-bottom-color: #4a5563 !important;
+  box-shadow: 0 1px 8px rgba(0,0,0,.35) !important;
+}
+body.etb-reader-mode-night .chapter17-topbar .chapter17-brand,
+body.etb-reader-mode-night .chapter17-topbar nav a,
+body.etb-reader-mode-night .chapter17-topbar nav a.active { color: #f3f5f7 !important; }
+body.etb-reader-mode-night .chapter17-topbar nav a:hover,
+body.etb-reader-mode-night .chapter17-topbar nav a.active { background: #364252 !important; }
+body.etb-reader-mode-night .chapter17-topbar .chapter17-menu-toggle,
+body.etb-reader-mode-night .chapter17-topbar .chapter17-right-toggle {
+  background: #303641 !important;
+  border-color: #667789 !important;
+  color: #f3f5f7 !important;
+}
+body.etb-reader-mode-night .chapter17-topbar .chapter17-menu-toggle span,
+body.etb-reader-mode-night .chapter17-topbar .chapter17-right-icon,
+body.etb-reader-mode-night .chapter17-topbar .chapter17-right-icon i { background-color: #f3f5f7 !important; border-color: #f3f5f7 !important; }
+body.etb-reader-mode-night .chapter17-topbar #etb-panini-toggle { filter: brightness(.82) saturate(.9); }
+
+/* Graph labels and captions use light ink in Night mode; the embedded practice
+   documents remain untouched. */
+body.etb-reader-mode-night .etb-figure svg text,
+body.etb-reader-mode-night .etb-svgwrap svg text { fill: #f0f4f8 !important; }
+body.etb-reader-mode-night .etb-figure svg line,
+body.etb-reader-mode-night .etb-figure svg path[marker-end],
+body.etb-reader-mode-night .etb-svgwrap svg line { stroke: #b8c4d1 !important; }
+body.etb-reader-mode-night .etb-figure svg marker path,
+body.etb-reader-mode-night .etb-svgwrap svg marker path { fill: #b8c4d1 !important; }
+body.etb-reader-mode-night .etb-figure-cap,
+body.etb-reader-mode-night .etb-figure-title,
+body.etb-reader-mode-night .etb-figure-num { color: #f0f4f8 !important; }
+body.etb-reader-mode-night .etb-figure-cap { border-top-color: #596675 !important; }
 
 /* Final Reader Settings scale: 25% above the compact version. */
 .etb-reader-preferences-title { font-size: 15px !important; }
