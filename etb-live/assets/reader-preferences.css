@@ -193,6 +193,82 @@
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-accessibility strong { font-size: 11px !important; }
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-description { font-size: 9px !important; }
 
+/* Textbook layout and contrast refinements. */
+body.ch17-view-resources #chapter17-resources-view {
+  padding: 0 !important;
+}
+
+/* These cards intentionally stay light in Night mode; their text must remain dark. */
+body.etb-reader-mode-night .etb .pp-panel,
+body.etb-reader-mode-night .etb .pp-panel summary,
+body.etb-reader-mode-night .etb .pp-panel .pp-kicker,
+body.etb-reader-mode-night .etb .pp-panel .pp-name,
+body.etb-reader-mode-night .etb .pp-panel .pp-own,
+body.etb-reader-mode-night .etb .pp-panel .pp-own a {
+  color: #17324d !important;
+}
+body.etb-reader-mode-night .etb .pp-panel .pp-own,
+body.etb-reader-mode-night .etb .pp-panel .pp-own a {
+  background: #fff !important;
+}
+
+/* The interactive externalities table uses light cells in both themes. */
+body.etb-reader-mode-night .etb .etb-ext-tabs button:not(.active),
+body.etb-reader-mode-night .etb table.etb-ext-grid,
+body.etb-reader-mode-night .etb table.etb-ext-grid caption,
+body.etb-reader-mode-night .etb table.etb-ext-grid thead,
+body.etb-reader-mode-night .etb table.etb-ext-grid tbody,
+body.etb-reader-mode-night .etb table.etb-ext-grid tr,
+body.etb-reader-mode-night .etb table.etb-ext-grid th,
+body.etb-reader-mode-night .etb table.etb-ext-grid td,
+body.etb-reader-mode-night .etb table.etb-ext-grid strong,
+body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-definition,
+body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-celltitle,
+body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-axis-note,
+body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-row-note,
+body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-positive,
+body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-negative {
+  color: #17324d !important;
+}
+body.etb-reader-mode-night .etb table.etb-ext-grid th,
+body.etb-reader-mode-night .etb table.etb-ext-grid td {
+  background: #f7f9fa !important;
+  border-color: #cdd9e0 !important;
+}
+body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-positive { color: #176b4c !important; }
+body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-negative { color: #963c3c !important; }
+
+/* Keep resource examples and their graphs compact at normal desktop widths. */
+body.ch17-view-resources #chapter17-resources-view .etb-worked {
+  padding: 12px 16px !important;
+  margin-bottom: 14px !important;
+}
+body.ch17-view-resources #chapter17-resources-view .etb-worked-body,
+body.ch17-view-resources #chapter17-resources-view .etb-worked-steps li,
+body.ch17-view-resources #chapter17-resources-view .etb-worked-answer {
+  font-size: 12.5px !important;
+  line-height: 1.48 !important;
+}
+body.ch17-view-resources #chapter17-resources-view .etb-worked-steps li {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+body.ch17-view-resources #chapter17-resources-view .etb-figure {
+  margin: 10px 0 !important;
+}
+body.ch17-view-resources #chapter17-resources-view .etb-figure .etb-svgwrap svg {
+  width: 100% !important;
+  height: 250px !important;
+  max-height: 250px !important;
+  object-fit: contain !important;
+}
+@media (max-width: 820px) {
+  body.ch17-view-resources #chapter17-resources-view .etb-figure .etb-svgwrap svg {
+    height: 210px !important;
+    max-height: 210px !important;
+  }
+}
+
 /* High-contrast icon: a recognizable outlined eye with iris and pupil. */
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-eye-custom {
   position: relative;
