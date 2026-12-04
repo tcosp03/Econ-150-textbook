@@ -174,6 +174,159 @@
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-accessibility strong { font-size: 11px !important; }
 .etb-reader-preferences-overlay.is-open .etb-reader-preferences-description { font-size: 9px !important; }
 
+/* High-contrast icon: a recognizable outlined eye with iris and pupil. */
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-eye-custom {
+  position: relative;
+  overflow: visible;
+  background: radial-gradient(circle, #35414a 0 22%, #eef2f4 23% 47%, #35414a 48% 57%, transparent 58%) !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-eye-custom::before {
+  width: 28px !important;
+  height: 16px !important;
+  border: 3px solid #35414a !important;
+  border-radius: 75% 15% !important;
+  transform: rotate(45deg) !important;
+  background: transparent !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-eye-custom::after {
+  display: none !important;
+}
+
+/* Night theme: darken the complete textbook shell while leaving embedded practice
+   documents/iframes to their own styles, as requested. */
+body.etb-reader-mode-night {
+  background: #20242c !important;
+  color: #f3f5f7 !important;
+}
+body.etb-reader-mode-night .etb,
+body.etb-reader-mode-night .etb-title-card,
+body.etb-reader-mode-night .etb-concept,
+body.etb-reader-mode-night .etb-photo,
+body.etb-reader-mode-night .etb-figure,
+body.etb-reader-mode-night .etb-learnmore,
+body.etb-reader-mode-night .etb-synth,
+body.etb-reader-mode-night .chapter17-view,
+body.etb-reader-mode-night .chapter17-right-rail,
+body.etb-reader-mode-night .chapter17-sidebar {
+  background: #292e37 !important;
+  color: #f3f5f7 !important;
+  border-color: #4a5563 !important;
+}
+body.etb-reader-mode-night .etb-title-main,
+body.etb-reader-mode-night .etb-title-sub,
+body.etb-reader-mode-night .etb-title-unit,
+body.etb-reader-mode-night .etb-title-meta,
+body.etb-reader-mode-night .etb-hook,
+body.etb-reader-mode-night .etb-body,
+body.etb-reader-mode-night .etb-body p,
+body.etb-reader-mode-night .etb-concept h2,
+body.etb-reader-mode-night .etb-deck,
+body.etb-reader-mode-night .etb-slbl,
+body.etb-reader-mode-night .chapter17-right-rail h2,
+body.etb-reader-mode-night .chapter17-rail-card h3,
+body.etb-reader-mode-night .chapter17-rail-card p,
+body.etb-reader-mode-night .chapter17-sidebar a,
+body.etb-reader-mode-night .chapter17-sidebar .sidebar-note,
+body.etb-reader-mode-night .etb-synth-thesis,
+body.etb-reader-mode-night .etb-synth-lead,
+body.etb-reader-mode-night .etb-synth-leadtext,
+body.etb-reader-mode-night .etb-synth-take-head,
+body.etb-reader-mode-night .etb-synth-take p {
+  color: #f3f5f7 !important;
+}
+body.etb-reader-mode-night .etb-title-main,
+body.etb-reader-mode-night .etb-concept h2 { color: #ffffff !important; }
+body.etb-reader-mode-night .etb-title-sub,
+body.etb-reader-mode-night .etb-deck,
+body.etb-reader-mode-night .etb-title-unit,
+body.etb-reader-mode-night .etb-title-meta,
+body.etb-reader-mode-night .etb-slbl,
+body.etb-reader-mode-night .chapter17-right-rail h2 { color: #b7c2cf !important; }
+body.etb-reader-mode-night .etb-title-card { border-top-color: #7fb8d4 !important; }
+body.etb-reader-mode-night .etb-title-watermark { color: #37404c !important; }
+body.etb-reader-mode-night .etb-hook,
+body.etb-reader-mode-night .etb-concept { border-color: #4a5563 !important; }
+body.etb-reader-mode-night .etb-hook p:first-child::first-letter { color: #8fc6e2 !important; }
+
+/* Flashcards, callouts, tables, and textbook-side practice shells. */
+body.etb-reader-mode-night .etb-flip-front,
+body.etb-reader-mode-night .etb-flip-back,
+body.etb-reader-mode-night .etb-ak-item,
+body.etb-reader-mode-night .etb-bigidea,
+body.etb-reader-mode-night .etb-note,
+body.etb-reader-mode-night .etb-applications,
+body.etb-reader-mode-night .etb-research,
+body.etb-reader-mode-night .etb-worked,
+body.etb-reader-mode-night .etb-rof,
+body.etb-reader-mode-night .etb-2item,
+body.etb-reader-mode-night .etb-3item,
+body.etb-reader-mode-night .etb-4item,
+body.etb-reader-mode-night .etb-compare,
+body.etb-reader-mode-night .etb-sched,
+body.etb-reader-mode-night details.etb-retrieval,
+body.etb-reader-mode-night details.etb-misc,
+body.etb-reader-mode-night .etb-dashboard-card,
+body.etb-reader-mode-night .etb-homework-instructions,
+body.etb-reader-mode-night .chapter17-rail-card,
+body.etb-reader-mode-night .etb-panini-card {
+  background: #303641 !important;
+  color: #f3f5f7 !important;
+  border-color: #596675 !important;
+}
+body.etb-reader-mode-night .etb-flip-front-term,
+body.etb-reader-mode-night .etb-flip-front-hint,
+body.etb-reader-mode-night .etb-flip-back-def,
+body.etb-reader-mode-night .etb-flip-back-label,
+body.etb-reader-mode-night .etb-ak-item,
+body.etb-reader-mode-night .etb-bigidea,
+body.etb-reader-mode-night .etb-note-body,
+body.etb-reader-mode-night .etb-app-body,
+body.etb-reader-mode-night .etb-app-list li,
+body.etb-reader-mode-night .etb-worked-body,
+body.etb-reader-mode-night .etb-worked-steps li,
+body.etb-reader-mode-night .etb-2item-bd,
+body.etb-reader-mode-night .etb-3item-bd,
+body.etb-reader-mode-night .etb-4item-bd,
+body.etb-reader-mode-night .etb-compare td,
+body.etb-reader-mode-night .etb-sched td,
+body.etb-reader-mode-night .etb-homework-instructions,
+body.etb-reader-mode-night .chapter17-rail-card p,
+body.etb-reader-mode-night .etb-panini-body { color: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-flip-front,
+body.etb-reader-mode-night .etb-ak-item,
+body.etb-reader-mode-night .etb-compare tr:nth-child(even) td,
+body.etb-reader-mode-night .etb-sched tr:nth-child(even) td,
+body.etb-reader-mode-night .etb-photo-cap,
+body.etb-reader-mode-night .etb-figure-cap { background: #343b47 !important; }
+body.etb-reader-mode-night .etb-2item-hd,
+body.etb-reader-mode-night .etb-4item-hd,
+body.etb-reader-mode-night .etb-compare th,
+body.etb-reader-mode-night .etb-sched th { background: #182b3b !important; color: #ffffff !important; }
+body.etb-reader-mode-night .etb-retrieval summary,
+body.etb-reader-mode-night .etb-misc summary,
+body.etb-reader-mode-night .etb-retrieval .etb-ret-body,
+body.etb-reader-mode-night .etb-misc .etb-misc-body { color: #f3f5f7 !important; }
+body.etb-reader-mode-night .etb-synth-card.pos,
+body.etb-reader-mode-night .etb-synth-card.norm { background: #36443f !important; }
+
+/* Navigation and overlays. */
+body.etb-reader-mode-night .etb-nav,
+body.etb-reader-mode-night .etb-nav a,
+body.etb-reader-mode-night .etb-nav-select-button,
+body.etb-reader-mode-night .etb-nav-select-menu,
+body.etb-reader-mode-night .etb-nav-option,
+body.etb-reader-mode-night .etb-dashboard-card-head,
+body.etb-reader-mode-night .etb-homework-instructions h2 {
+  background: #252b34 !important;
+  color: #f3f5f7 !important;
+  border-color: #4a5563 !important;
+}
+body.etb-reader-mode-night .etb-nav a:hover,
+body.etb-reader-mode-night .etb-nav-option:hover,
+body.etb-reader-mode-night .etb-nav-select-button:hover { background: #364252 !important; }
+body.etb-reader-mode-night .etb-panini-header { background: #343d47 !important; }
+body.etb-reader-mode-night .etb-dashboard-card iframe { background: #252b34 !important; }
+
 /* Final Reader Settings scale: 25% above the compact version. */
 .etb-reader-preferences-title { font-size: 15px !important; }
 .etb-reader-preferences-close { font-size: 21px !important; }
