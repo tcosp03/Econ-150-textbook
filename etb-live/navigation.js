@@ -301,16 +301,18 @@
       figure.innerHTML = '<img src="assets/chapter17-commons-hook.jpg" alt="A frustrated fisherman holding an empty hook while many boats crowd a lake"><figcaption id="ch17-commons-caption"><strong>Everyone brought a hook. Nobody brought more fish.</strong> The tragedy of the commons begins when private incentives overwhelm shared responsibility.</figcaption>';
       titleCard.insertAdjacentElement("afterend", figure);
 
-      var startY = 0;
+      var fadeStartY = 0;
       var endY = 0;
       function measure() {
-        startY = figure.getBoundingClientRect().top + window.scrollY;
-        endY = typesSection.getBoundingClientRect().top + window.scrollY - Math.max(120, window.innerHeight * .3);
+        var typesY = typesSection.getBoundingClientRect().top + window.scrollY;
+        endY = typesY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--etb-nav-height")) || 60) - 24;
+        fadeStartY = endY - Math.max(240, figure.getBoundingClientRect().height * .8);
       }
       function update() {
-        var range = Math.max(1, endY - startY);
-        var progress = Math.max(0, Math.min(1, (window.scrollY - startY) / range));
+        var range = Math.max(1, endY - fadeStartY);
+        var progress = Math.max(0, Math.min(1, (window.scrollY - fadeStartY) / range));
         figure.style.setProperty("--ch17-hook-progress", progress.toFixed(3));
+        figure.classList.toggle("is-ended", window.scrollY >= endY);
       }
       measure();
       update();
@@ -320,7 +322,7 @@
     addChapter17HookArt();
 
     var preferencesScript = document.createElement("script");
-    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-21";
+    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-22";
     preferencesScript.defer = true;
     preferencesScript.setAttribute("data-etb-reader-preferences", "true");
     document.body.appendChild(preferencesScript);
