@@ -198,6 +198,24 @@ body.ch17-view-resources #chapter17-resources-view {
   padding: 0 !important;
 }
 
+/* Resources uses the same full-page centered frame as Practice. */
+body.ch17-view-practice #chapter17-practice-view,
+body.ch17-view-resources #chapter17-resources-view {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+body.ch17-view-resources .chapter17-sidebar,
+body.ch17-view-resources .chapter17-right-rail {
+  display: none !important;
+}
+body.ch17-view-resources #chapter17-resources-view > * {
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
 /* These cards intentionally stay light in Night mode; their text must remain dark. */
 body.etb-reader-mode-night .etb .pp-panel,
 body.etb-reader-mode-night .etb .pp-panel summary,
