@@ -288,8 +288,39 @@
     }
     window.addEventListener("resize", reserveNavSpace);
 
+    /* Chapter 17 opening image: shared by Textbook and Focus views. */
+    function addChapter17HookArt() {
+      var titleCard = document.querySelector(".etb-title-card");
+      var hook = document.querySelector(".etb-hook");
+      var typesSection = document.querySelector(".etb-ext-matrices");
+      if (!titleCard || !hook || !typesSection || document.querySelector(".ch17-commons-hero")) return;
+
+      var figure = document.createElement("figure");
+      figure.className = "ch17-commons-hero";
+      figure.setAttribute("aria-labelledby", "ch17-commons-caption");
+      figure.innerHTML = '<img src="assets/chapter17-commons-hook.jpg" alt="A frustrated fisherman holding an empty hook while many boats crowd a lake"><figcaption id="ch17-commons-caption"><strong>Everyone brought a hook. Nobody brought more fish.</strong> The tragedy of the commons begins when private incentives overwhelm shared responsibility.</figcaption>';
+      titleCard.insertAdjacentElement("afterend", figure);
+
+      var startY = 0;
+      var endY = 0;
+      function measure() {
+        startY = figure.getBoundingClientRect().top + window.scrollY;
+        endY = typesSection.getBoundingClientRect().top + window.scrollY - Math.max(120, window.innerHeight * .3);
+      }
+      function update() {
+        var range = Math.max(1, endY - startY);
+        var progress = Math.max(0, Math.min(1, (window.scrollY - startY) / range));
+        figure.style.setProperty("--ch17-hook-progress", progress.toFixed(3));
+      }
+      measure();
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", function () { measure(); update(); });
+    }
+    addChapter17HookArt();
+
     var preferencesScript = document.createElement("script");
-    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-20";
+    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-21";
     preferencesScript.defer = true;
     preferencesScript.setAttribute("data-etb-reader-preferences", "true");
     document.body.appendChild(preferencesScript);
