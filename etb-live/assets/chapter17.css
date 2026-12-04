@@ -713,6 +713,7 @@ body.ch17-view-practice .etb-overall-float{
 .chapter17-topbar .chapter17-brand{
   position:absolute;
   left:24px;
+  z-index:2;
 }
 .chapter17-topbar nav{
   width:100%!important;
@@ -1151,5 +1152,10 @@ body.ch17-view-textbook .chapter17-progress-slot .etb-overall-float-title:hover 
   background: #eef8f7 !important;
   border-color: #267c78 !important;
 }
+
+/* Completion celebration for the extracted floating homework progress bar. */
+.etb-homework-confetti-layer{position:fixed;inset:0;z-index:10030;pointer-events:none;overflow:hidden}
+.etb-homework-confetti-piece{position:fixed;width:8px;height:13px;border-radius:2px;opacity:0;transform:translate(0,0) rotate(0);animation:etb-homework-confetti-burst 1.5s cubic-bezier(.18,.72,.28,1) forwards}
+@keyframes etb-homework-confetti-burst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.85)}}
 
 

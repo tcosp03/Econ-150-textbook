@@ -136,6 +136,26 @@ try {
 } catch (error) {
   console.error("Chapter 17 script block 6 failed", error);
 }
+/* Restore the completion celebration that was removed with the inline script extraction. */
+try {
+(function(){
+  var fill=document.getElementById("etb-overall-fill"),celebrated=false;
+  if(!fill)return;
+  function showConfetti(){
+    if(celebrated)return;
+    celebrated=true;
+    var bar=document.querySelector(".etb-overall-float-bar"),rect=bar&&bar.getBoundingClientRect(),layer=document.createElement("div");
+    layer.className="etb-homework-confetti-layer";layer.setAttribute("aria-hidden","true");
+    var colors=["#147b91","#258452","#d58a23","#8b62b5","#e8b84a","#e56b6f"];
+    for(var i=0;i<42;i++){var piece=document.createElement("span"),angle=(Math.PI*2*i/42)+(Math.random()-.5)*.35,distance=90+Math.random()*180;piece.className="etb-homework-confetti-piece";piece.style.left=((rect?rect.left+rect.width/2:window.innerWidth/2)-4)+"px";piece.style.top=((rect?rect.top+rect.height/2:48)-6)+"px";piece.style.background=colors[i%colors.length];piece.style.setProperty("--dx",Math.cos(angle)*distance+"px");piece.style.setProperty("--dy",(Math.sin(angle)*distance-70)+"px");piece.style.setProperty("--rot",((Math.random()-.5)*1000)+"deg");piece.style.animationDelay=(Math.random()*180)+"ms";layer.appendChild(piece)}
+    document.body.appendChild(layer);window.setTimeout(function(){layer.remove()},1900);
+  }
+  function check(){if(parseFloat(fill.style.width||"0")>=100)showConfetti()}
+  check();window.setInterval(check,1000);
+})();
+} catch (error) {
+  console.error("Chapter 17 completion celebration failed", error);
+}
 /* Original inline script block 7 */
 try {
 (function(){var b=document.getElementById("etb-homework-instructions-toggle"),p=document.getElementById("etb-homework-instructions");if(!b||!p)return;function o(v){p.classList.toggle("open",v);p.setAttribute("aria-hidden",String(!v));b.setAttribute("aria-expanded",String(v))}b.onclick=function(){o(!p.classList.contains("open"))};document.addEventListener("click",function(e){if(!p.contains(e.target)&&e.target!==b)o(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")o(false)})})()
