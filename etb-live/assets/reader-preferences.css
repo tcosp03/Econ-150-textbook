@@ -84,6 +84,28 @@
 .etb-reader-preferences-switch span::after { width: 26px; height: 26px; }
 .etb-reader-preferences-switch input:checked + span::after { transform: translateX(30px); }
 
+/* Final compact overrides, after the sidebar placement rules. */
+.etb-reader-preferences-title { font-size: 12px; }
+.etb-reader-preferences-close { font-size: 17px; }
+.etb-reader-preferences-book-icon { width: 24px; height: 18px; border-width: 2px; border-radius: 2px 2px 7px 7px; }
+.etb-reader-preferences-book-icon::after { left: 10px; top: -2px; bottom: -2px; border-width: 2px; }
+.etb-reader-preferences-control > label, .etb-reader-preferences-label { font-size: 11px; }
+.etb-reader-preferences-size-value { font-size: 7px; }
+.etb-reader-preferences-select { min-height: 44px; font-size: 8px; }
+.etb-reader-preferences-icon { width: 22px; height: 22px; font-size: 10px; }
+.etb-reader-preferences-icon-mixed { font-size: 9px; }
+.etb-reader-preferences-theme-swatch { width: 25px; height: 25px; border-width: 2px; }
+.etb-reader-preferences-mode { min-height: 28px; }
+.etb-reader-preferences-accessibility { grid-template-columns: 22px 1fr 32px; gap: 6px; }
+.etb-reader-preferences-accessibility .etb-reader-preferences-icon { width: 22px; height: 22px; }
+.etb-reader-preferences-icon-eye::before { width: 14px; height: 9px; border-width: 2px; }
+.etb-reader-preferences-icon-eye::after { width: 5px; height: 5px; }
+.etb-reader-preferences-accessibility strong { font-size: 9px; }
+.etb-reader-preferences-description { margin-top: 3px; font-size: 7px; }
+.etb-reader-preferences-switch { grid-column: 3; width: 32px; height: 17px; margin-top: 0; }
+.etb-reader-preferences-switch span::after { top: 3px; left: 3px; width: 11px; height: 11px; }
+.etb-reader-preferences-switch input:checked + span::after { transform: translateX(15px); }
+
 @media (max-width: 760px) {
   .etb-reader-preferences-overlay { padding: 58px 0 var(--etb-nav-height, 60px); }
   .etb-reader-preferences-dialog { width: min(300px, 100vw); height: 100%; }
