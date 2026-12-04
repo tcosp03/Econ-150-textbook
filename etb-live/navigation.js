@@ -301,18 +301,54 @@
       figure.innerHTML = '<img src="assets/chapter17-commons-hook.jpg" alt="A frustrated fisherman holding an empty hook while many boats crowd a lake"><figcaption id="ch17-commons-caption"><strong>Everyone brought a hook. Nobody brought more fish.</strong> The tragedy of the commons begins when private incentives overwhelm shared responsibility.</figcaption>';
       titleCard.insertAdjacentElement("afterend", figure);
 
+      var placeholder = null;
+      var startY = 0;
+      var dropY = 0;
       var fadeStartY = 0;
-      var endY = 0;
+      var floating = false;
       function measure() {
         var typesY = typesSection.getBoundingClientRect().top + window.scrollY;
-        endY = typesY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--etb-nav-height")) || 60) - 24;
-        fadeStartY = endY - Math.max(240, figure.getBoundingClientRect().height * .8);
+        var navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--etb-nav-height")) || 60;
+        var figureHeight = figure.getBoundingClientRect().height || 420;
+        var positionSource = placeholder || figure;
+        startY = positionSource.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+        dropY = typesY - figureHeight - navHeight - 24;
+        fadeStartY = dropY - Math.max(220, figureHeight * .55);
       }
       function update() {
-        var range = Math.max(1, endY - fadeStartY);
-        var progress = Math.max(0, Math.min(1, (window.scrollY - fadeStartY) / range));
-        figure.style.setProperty("--ch17-hook-progress", progress.toFixed(3));
-        figure.classList.toggle("is-ended", window.scrollY >= endY);
+        var navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--etb-nav-height")) || 60;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        var fadeProgress = Math.max(0, Math.min(1, (scrollY - fadeStartY) / Math.max(1, dropY - fadeStartY)));
+        figure.style.setProperty("--ch17-hook-progress", fadeProgress.toFixed(3));
+
+        if (!floating && scrollY >= startY && scrollY < dropY) {
+          var rect = figure.getBoundingClientRect();
+          placeholder = document.createElement("div");
+          placeholder.className = "ch17-commons-hero-placeholder";
+          placeholder.style.height = rect.height + "px";
+          placeholder.style.margin = getComputedStyle(figure).margin;
+          figure.parentNode.insertBefore(placeholder, figure);
+          figure.classList.remove("is-ended");
+          figure.classList.add("is-floating");
+          figure.style.setProperty("--ch17-floating-left", rect.left + "px");
+          figure.style.setProperty("--ch17-floating-width", rect.width + "px");
+          figure.style.setProperty("--ch17-floating-top", navHeight + "px");
+          floating = true;
+        }
+
+        if (floating && scrollY >= dropY) {
+          figure.classList.remove("is-floating");
+          figure.classList.add("is-ended");
+          figure.style.removeProperty("--ch17-floating-left");
+          figure.style.removeProperty("--ch17-floating-width");
+          figure.style.removeProperty("--ch17-floating-top");
+          if (placeholder) { placeholder.remove(); placeholder = null; }
+          floating = false;
+        }
+        if (!floating && scrollY < startY) {
+          figure.classList.remove("is-ended");
+          figure.style.removeProperty("--ch17-hook-progress");
+        }
       }
       measure();
       update();
@@ -322,7 +358,7 @@
     addChapter17HookArt();
 
     var preferencesScript = document.createElement("script");
-    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-23";
+    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-24";
     preferencesScript.defer = true;
     preferencesScript.setAttribute("data-etb-reader-preferences", "true");
     document.body.appendChild(preferencesScript);

@@ -315,8 +315,7 @@ body.ch17-view-focus .etb {
   overflow-y: visible !important;
 }
 .ch17-commons-hero {
-  position: sticky;
-  top: calc(var(--etb-nav-height, 60px) + 12px);
+  position: relative;
   z-index: 4;
   margin: 18px 0 28px;
   border: 1px solid #d8cfb8;
@@ -324,8 +323,8 @@ body.ch17-view-focus .etb {
   overflow: hidden;
   background: #fbfaf7;
   box-shadow: 0 2px 9px rgba(30, 55, 67, .08);
-  transform: translateY(calc(var(--ch17-hook-progress, 0) * -90px));
-  opacity: calc(1 - (var(--ch17-hook-progress, 0) * .92));
+  transform: none;
+  opacity: 1;
   transform-origin: top center;
   transition: opacity .08s linear, transform .08s linear;
 }
@@ -352,6 +351,20 @@ body.ch17-view-focus .etb {
   transform: translateY(-100px) !important;
   pointer-events: none;
 }
+.ch17-commons-hero.is-floating {
+  position: fixed !important;
+  top: var(--ch17-floating-top, 60px) !important;
+  left: var(--ch17-floating-left, 0px) !important;
+  width: var(--ch17-floating-width, 100%) !important;
+  margin: 0 !important;
+  z-index: 10020 !important;
+  transform: translateY(calc(var(--ch17-hook-progress, 0) * -90px)) !important;
+  opacity: calc(1 - (var(--ch17-hook-progress, 0) * .92)) !important;
+}
+.ch17-commons-hero-placeholder {
+  display: block;
+  visibility: hidden;
+}
 body.etb-reader-mode-night .ch17-commons-hero {
   border-color: #566372;
   background: #2d3440;
@@ -362,12 +375,12 @@ body.etb-reader-mode-night .ch17-commons-hero figcaption {
 }
 body.etb-reader-mode-night .ch17-commons-hero figcaption strong { color: #f0c982; }
 @media (prefers-reduced-motion: reduce) {
-  .ch17-commons-hero { position: relative !important; transform: none !important; opacity: 1 !important; transition: none !important; }
+  .ch17-commons-hero,
+  .ch17-commons-hero.is-floating { position: relative !important; transform: none !important; opacity: 1 !important; transition: none !important; }
 }
 @media (max-width: 700px) {
   .ch17-commons-hero { margin-top: 12px; margin-bottom: 20px; }
   .ch17-commons-hero figcaption { padding: 10px 12px 12px; font-size: 13px; }
-  .ch17-commons-hero { top: calc(var(--etb-nav-height, 60px) + 8px); }
 }
 
 /* High-contrast icon: a recognizable outlined eye with iris and pupil. */
