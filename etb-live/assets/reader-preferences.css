@@ -229,8 +229,8 @@ body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-positive,
 body.etb-reader-mode-night .etb table.etb-ext-grid .etb-ext-negative {
   color: #17324d !important;
 }
-body.etb-reader-mode-night .etb .etb-ext-tabs button:not(.active) {
-  color: #f3f5f7 !important;
+body.etb-reader-mode-night .etb .etb-ext-tabs button[aria-selected="false"] {
+  color: #17324d !important;
 }
 body.etb-reader-mode-night .etb table.etb-ext-grid th,
 body.etb-reader-mode-night .etb table.etb-ext-grid td {
