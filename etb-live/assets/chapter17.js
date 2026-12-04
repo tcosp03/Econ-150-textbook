@@ -166,7 +166,7 @@ try {
 }
 /* Original inline script block 8 */
 try {
-(function(){var c=document.getElementById("etb-dashboard-card"),t=document.getElementById("etb-dashboard-toggle");if(!c||!t)return;function o(v){c.classList.toggle("open",v);c.setAttribute("aria-hidden",String(!v));t.setAttribute("aria-expanded",String(v))}t.onclick=function(){o(!c.classList.contains("open"))};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&c.classList.contains("open"))o(false)})})()
+(function(){var c=document.getElementById("etb-dashboard-card"),t=document.getElementById("etb-dashboard-toggle"),x=document.getElementById("etb-dashboard-close");if(!c||!t)return;function o(v){c.classList.toggle("open",v);c.setAttribute("aria-hidden",String(!v));t.setAttribute("aria-expanded",String(v));if(v&&x)x.focus()}t.onclick=function(){o(!c.classList.contains("open"))};if(x)x.onclick=function(){o(false);t.focus()};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&c.classList.contains("open"))o(false)})})()
 
 
 } catch (error) {
