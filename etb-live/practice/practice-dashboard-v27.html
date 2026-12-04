@@ -27,7 +27,7 @@
 .dashboard[data-scope="chapter"]{--ribbon:#78cfd0}
 .dashboard[data-scope="unit"]{--ribbon:#3f9f75}
 .dashboard[data-scope="textbook"]{--ribbon:#17613e}
-.dashboard .tier-bar span,.dashboard .summary-bar span{background:#dfe7eb!important}
+.dashboard .tier-bar span{background:#7da6b5!important}.dashboard .tier:nth-child(2) .tier-bar span{background:#d58a23!important}.dashboard .tier:nth-child(3) .tier-bar span{background:#8b62b5!important}.dashboard .summary-bar span{background:#5e9aaa!important}
 .dashboard .tier.complete .tier-bar span,.dashboard .summary-chapter.complete .summary-bar span,.dashboard .concept-summary.complete .summary-bar span{background:#258452!important}
 .summary-chapter{background:#fff;border:1px solid var(--line);border-left:3px solid var(--ribbon)!important;border-radius:8px;padding:8px 9px;box-shadow:0 2px 7px #183d6110}
 .summary-chapter+.summary-chapter{margin-top:6px}
@@ -84,20 +84,31 @@ function loadBank(spec){
  return bankCache[spec.id];
 }
 function tiersFor(c){return[1,2,3].filter(function(t){return(c.activities||[]).some(function(a){return Number(a.tier)===t})})}
-function tier(cs,t){var c=Number(cs&&cs.counts&&cs.counts[t]||0);return{attempted:c,goal:goals[t],pct:Math.min(100,Math.round(c/goals[t]*100)),complete:c>=goals[t]}}
+function mixAttemptCount(cs,t){var m=cs&&cs.mixCounts||{},c=cs&&cs.counts||{};return Math.max(Number(m[t]||0),Number(c[t]||0))}
+function tier(cs,t){var c=mixAttemptCount(cs,t);return{attempted:c,goal:goals[t],pct:Math.min(100,Math.round(c/goals[t]*100)),complete:c>=goals[t]}}
 function conceptProgress(spec,c){
- var S=read(spec.storageKey||("pp:"+spec.id+":1")),cs=S.concepts&&S.concepts[c.id]||{},ts=tiersFor(c),attempts=cs.counts||{},required=0,attempted=0;
- ts.forEach(function(t){required+=goals[t];attempted+=Math.min(Number(attempts[t]||0),goals[t]);});
+ var S=read(spec.storageKey||("pp:"+spec.id+":1")),cs=S.concepts&&S.concepts[c.id]||{},ts=tiersFor(c),required=0,attempted=0;
+ ts.forEach(function(t){required+=goals[t];attempted+=Math.min(mixAttemptCount(cs,t),goals[t]);});
  return{pct:required?Math.round(attempted/required*100):0,tiers:ts,hasMastery:required>0,attempted:attempted,goal:required};
 }
 function detailCard(spec,c){
  var S=read(spec.storageKey||("pp:"+spec.id+":1")),cs=S.concepts&&S.concepts[c.id]||{},ts=tiersFor(c),d=ts.map(function(t){return tier(cs,t)}),all=d.length>0&&d.every(function(x){return x.complete});
  return{all:all,html:'<article class="concept '+(all?"done":"needs-work")+'"><div class="concept-head"><h3>Concept '+esc(c.number)+': '+esc(c.name)+'</h3><span class="concept-state">'+(all?"COMPLETE":"IN PROGRESS")+'</span></div>'+d.map(function(x,i){return'<div class="tier '+(x.complete?"complete":"")+'"><div class="tier-name"><span>Tier '+ts[i]+'</span><span>'+x.attempted+'/'+x.goal+' attempted</span></div><div class="tier-bar"><span style="width:'+x.pct+'%"></span></div><div class="tier-note">'+(x.complete?"Requirement met: "+x.goal+" attempts":"Need "+x.goal+" attempts")+'</div></div>'}).join("")+'</article>'};
 }
+function frqWasAttempted(spec){
+ if(spec.id!=="econ-150-ch17")return false;
+ var keys=["pp:econ-150-ch17:frq-v2:experimental","pp:econ-150-ch17:frq-v2"];
+ return keys.some(function(k){var frq=read(k);return!!(frq.frqAttempted||frq.attempted||(frq.responses&&(Array.isArray(frq.responses)?frq.responses.some(function(r){return r&&r.submitted}):Object.keys(frq.responses).some(function(i){return frq.responses[i]&&frq.responses[i].submitted}))))});
+}
+function chapterHomeworkProgress(spec,bank){
+ var S=read(spec.storageKey||("pp:"+spec.id+":1")),concepts=bank.concepts||[],total=0,earned=0;
+ concepts.forEach(function(c){var ts=tiersFor(c),cs=S.concepts&&S.concepts[c.id]||{};ts.forEach(function(t){total+=goals[t];earned+=Math.min(mixAttemptCount(cs,t),goals[t])})});
+ if(spec.id!=="econ-150-ch17")return{pct:total?Math.round(earned/total*100):0,earned:earned,total:total};
+ var frq=frqWasAttempted(spec),regularPct=Math.round((earned+(frq?1:0))/(total+1)*100),ready=S.ready||{},streak=Math.min(Number(ready.streak)||0,5),readinessPct=Math.round((streak+(frq?1:0))/6*100);
+ return{pct:Math.max(regularPct,readinessPct),earned:earned,total:total};
+}
 function chapterSummary(spec,bank,showConcepts){
- var concepts=bank.concepts||[],total=0,earned=0;
- concepts.forEach(function(c){var q=conceptProgress(spec,c);if(q.hasMastery){earned+=q.pct;total+=100}});
- var pct=concepts.length?Math.round(earned/total*100):0;
+ var concepts=bank.concepts||[],q=chapterHomeworkProgress(spec,bank),pct=q.pct;
  var html='<article class="summary-chapter '+(pct>=100?"complete":"")+'"><div class="summary-head"><h3>'+esc(spec.label)+'</h3><span class="summary-percent">'+pct+'% complete</span></div><div class="summary-bar"><span style="width:'+pct+'%"></span></div>';
  if(showConcepts){
   html+='<div class="concept-summary-list">'+concepts.map(function(c){var q=conceptProgress(spec,c),label=q.hasMastery?q.pct+"%":"—",width=q.hasMastery?q.pct:0;return'<div class="concept-summary '+(q.hasMastery&&q.pct>=100?"complete":"")+'"><div class="concept-summary-name"><span>'+esc(c.name)+'</span><span>'+label+'</span></div><div class="summary-bar"><span style="width:'+width+'%"></span></div></div>'}).join("")+'</div>';
@@ -151,7 +162,7 @@ function render(){
  });
 }
 document.querySelectorAll("[data-scope]").forEach(function(b){b.onclick=function(){scope=b.getAttribute("data-scope");document.querySelectorAll("[data-scope]").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});render()}});
-render();window.setInterval(render,1500);
+render();window.addEventListener("storage",render);window.addEventListener("message",function(e){if(e.data&&e.data.kind==="etb-progress-updated")render()});window.setInterval(render,1500);
 })();
 </script>
 </body>
