@@ -208,7 +208,9 @@
       const done = cs.counts[cs.tier] || 0;
       const pick = mix ? "mix" : activity.id;
       let h = '<div class="pp-panel">';
-      h += '<div class="pp-eyebrow">Concept ' + esc(concept.number) + ' practice</div>';
+      let inTextbookTab = false;
+      try { inTextbookTab = window.top !== window && window.top.document.body.classList.contains("ch17-view-textbook"); } catch (e) {}
+      if (!inTextbookTab) h += '<div class="pp-eyebrow">Concept ' + esc(concept.number) + ' practice</div>';
       h += '<div class="pp-title">' + esc(concept.name) + "</div>";
       const tierControls = '<div class="pp-tiers" role="group" aria-label="Practice level">' + tiers.map((t) =>
         '<button type="button" data-tier="' + t + '" aria-pressed="' + (t === cs.tier) + '">' + '<span class="pp-tier-n">Tier ' + t + "</span>" + esc(TIER_LABELS[t]) + "</button>").join("") + "</div>";
@@ -234,7 +236,7 @@
       const ctx = {
         state: ast,
         save: () => store.save(),
-        count: () => { cs.counts[cs.tier] = (cs.counts[cs.tier] || 0) + 1; store.save(); updateProgress(); },
+        count: () => { cs.counts[cs.tier] = (cs.counts[cs.tier] || 0) + 1; if (mix) { cs.mixCounts = cs.mixCounts || {}; cs.mixCounts[cs.tier] = (cs.mixCounts[cs.tier] || 0) + 1; } store.save(); updateProgress(); try { root.parent.postMessage({ kind: "etb-progress-updated" }, "*"); } catch (e) {} },
         roundDone: () => {
           if (mix) { cs.mixTurn[cs.tier] = (cs.mixTurn[cs.tier] || 0) + 1; store.save(); render(); return true; }
           return false;
