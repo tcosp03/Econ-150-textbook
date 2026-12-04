@@ -38,6 +38,57 @@
   }
 }
 
+/* The settings card overlays the right-hand Alongside the Lesson rail without dimming the book. */
+.etb-reader-preferences-overlay {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 58px 0 var(--etb-nav-height, 60px);
+  background: transparent;
+  pointer-events: none;
+}
+.etb-reader-preferences-dialog {
+  pointer-events: auto;
+  width: 300px;
+  max-height: none;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid #66727a;
+  border-radius: 0;
+  box-shadow: -10px 0 28px rgba(24,61,97,.18);
+}
+.etb-reader-preferences-header { min-height: 84px; padding: 16px 18px; }
+.etb-reader-preferences-heading { gap: 12px; }
+.etb-reader-preferences-book-icon { width: 48px; height: 36px; border-width: 4px; border-radius: 4px 4px 14px 14px; }
+.etb-reader-preferences-book-icon::after { left: 20px; top: -4px; bottom: -4px; border-width: 4px; }
+.etb-reader-preferences-title { font-size: 24px; }
+.etb-reader-preferences-close { font-size: 34px; }
+.etb-reader-preferences-body { padding: 8px 18px 18px; overflow-y: auto; }
+.etb-reader-preferences-row { grid-template-columns: 44px 1fr; gap: 12px; padding: 18px 0; }
+.etb-reader-preferences-icon { width: 44px; height: 44px; font-size: 20px; }
+.etb-reader-preferences-icon-mixed { font-size: 19px; }
+.etb-reader-preferences-control > label, .etb-reader-preferences-label { font-size: 22px; margin-bottom: 10px; }
+.etb-reader-preferences-size-row { grid-template-columns: 1fr 42px; gap: 8px; }
+.etb-reader-preferences-size-value { font-size: 14px; }
+.etb-reader-preferences-dialog input[type="range"] { height: 10px; }
+.etb-reader-preferences-select { min-height: 44px; padding: 0 10px; border-width: 2px; border-radius: 9px; font-size: 16px; }
+.etb-reader-preferences-modes { gap: 6px; }
+.etb-reader-preferences-mode { min-height: 52px; }
+.etb-reader-preferences-theme-swatch { width: 50px; height: 50px; border-width: 3px; }
+.etb-reader-preferences-accessibility { grid-template-columns: 44px 1fr; gap: 12px; }
+.etb-reader-preferences-accessibility .etb-reader-preferences-icon { width: 44px; height: 44px; }
+.etb-reader-preferences-icon-eye::before { width: 28px; height: 18px; border-width: 3px; }
+.etb-reader-preferences-icon-eye::after { width: 9px; height: 9px; }
+.etb-reader-preferences-accessibility strong { font-size: 18px; }
+.etb-reader-preferences-description { margin-top: 5px; font-size: 14px; line-height: 1.3; }
+.etb-reader-preferences-switch { grid-column: 2; width: 64px; height: 34px; margin-top: 8px; }
+.etb-reader-preferences-switch span::after { width: 26px; height: 26px; }
+.etb-reader-preferences-switch input:checked + span::after { transform: translateX(30px); }
+
+@media (max-width: 760px) {
+  .etb-reader-preferences-overlay { padding: 58px 0 var(--etb-nav-height, 60px); }
+  .etb-reader-preferences-dialog { width: min(300px, 100vw); height: 100%; }
+}
+
 .etb-reader-preferences-overlay {
   position: fixed;
   inset: 0;
