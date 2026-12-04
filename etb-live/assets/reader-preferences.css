@@ -84,6 +84,23 @@
 .etb-reader-preferences-switch span::after { width: 26px; height: 26px; }
 .etb-reader-preferences-switch input:checked + span::after { transform: translateX(30px); }
 
+/* Increase compact text and icons by 25%; keep the controls themselves unchanged. */
+.etb-reader-preferences-title { font-size: 15px !important; }
+.etb-reader-preferences-close { font-size: 21px !important; }
+.etb-reader-preferences-book-icon { width: 30px !important; height: 23px !important; border-width: 3px !important; border-radius: 3px 3px 9px 9px !important; }
+.etb-reader-preferences-book-icon::after { left: 12px !important; top: -3px !important; bottom: -3px !important; border-width: 3px !important; }
+.etb-reader-preferences-control > label, .etb-reader-preferences-label { font-size: 14px !important; }
+.etb-reader-preferences-size-value { font-size: 9px !important; }
+.etb-reader-preferences-select { font-size: 10px !important; }
+.etb-reader-preferences-icon { width: 28px !important; height: 28px !important; font-size: 13px !important; }
+.etb-reader-preferences-icon-mixed { font-size: 11px !important; }
+.etb-reader-preferences-theme-swatch { width: 31px !important; height: 31px !important; }
+.etb-reader-preferences-accessibility .etb-reader-preferences-icon { width: 28px !important; height: 28px !important; }
+.etb-reader-preferences-icon-eye::before { width: 18px !important; height: 11px !important; border-width: 2px !important; }
+.etb-reader-preferences-icon-eye::after { width: 6px !important; height: 6px !important; }
+.etb-reader-preferences-accessibility strong { font-size: 11px !important; }
+.etb-reader-preferences-description { font-size: 9px !important; }
+
 /* Final compact overrides, after the sidebar placement rules. */
 .etb-reader-preferences-title { font-size: 12px; }
 .etb-reader-preferences-close { font-size: 17px; }
@@ -110,6 +127,69 @@
   .etb-reader-preferences-overlay { padding: 58px 0 var(--etb-nav-height, 60px); }
   .etb-reader-preferences-dialog { width: min(300px, 100vw); height: 100%; }
 }
+
+/* Current Reader Settings scale: compact version increased by 25%.
+   The slider, select, theme buttons, and high-contrast toggle remain compact controls. */
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-title { font-size: 15px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-close { font-size: 21px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon {
+  width: 30px !important;
+  height: 23px !important;
+  border-width: 3px !important;
+  border-radius: 3px 3px 9px 9px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon::after {
+  left: 12px !important;
+  top: -3px !important;
+  bottom: -3px !important;
+  border-width: 3px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-control > label,
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-label { font-size: 14px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-size-value { font-size: 9px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-select { font-size: 10px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon {
+  width: 28px !important;
+  height: 28px !important;
+  font-size: 13px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-mixed { font-size: 11px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-theme-swatch {
+  width: 31px !important;
+  height: 31px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-accessibility .etb-reader-preferences-icon {
+  width: 28px !important;
+  height: 28px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-eye::before {
+  width: 18px !important;
+  height: 11px !important;
+  border-width: 2px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-eye::after {
+  width: 6px !important;
+  height: 6px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-accessibility strong { font-size: 11px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-description { font-size: 9px !important; }
+
+/* Final Reader Settings scale: 25% above the compact version. */
+.etb-reader-preferences-title { font-size: 15px !important; }
+.etb-reader-preferences-close { font-size: 21px !important; }
+.etb-reader-preferences-book-icon { width: 30px !important; height: 23px !important; border-width: 3px !important; border-radius: 3px 3px 9px 9px !important; }
+.etb-reader-preferences-book-icon::after { left: 12px !important; top: -3px !important; bottom: -3px !important; border-width: 3px !important; }
+.etb-reader-preferences-control > label, .etb-reader-preferences-label { font-size: 14px !important; }
+.etb-reader-preferences-size-value { font-size: 9px !important; }
+.etb-reader-preferences-select { font-size: 10px !important; }
+.etb-reader-preferences-icon { width: 28px !important; height: 28px !important; font-size: 13px !important; }
+.etb-reader-preferences-icon-mixed { font-size: 11px !important; }
+.etb-reader-preferences-theme-swatch { width: 31px !important; height: 31px !important; }
+.etb-reader-preferences-accessibility .etb-reader-preferences-icon { width: 28px !important; height: 28px !important; }
+.etb-reader-preferences-icon-eye::before { width: 18px !important; height: 11px !important; border-width: 2px !important; }
+.etb-reader-preferences-icon-eye::after { width: 6px !important; height: 6px !important; }
+.etb-reader-preferences-accessibility strong { font-size: 11px !important; }
+.etb-reader-preferences-description { font-size: 9px !important; }
 
 /* Compact settings sizes applied after all sidebar rules. */
 .etb-reader-preferences-title { font-size: 12px !important; }
@@ -489,3 +569,49 @@ body.etb-reader-high-visibility .etb-photo-credit { display: none !important; }
   .etb-reader-preferences-overlay { padding: 58px 0 var(--etb-nav-height, 60px); }
   .etb-reader-preferences-dialog { width: min(300px, 100vw); height: 100%; }
 }
+
+/* Current Reader Settings scale: compact version increased by 25%.
+   The slider, select, theme buttons, and high-contrast toggle remain compact controls. */
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-title { font-size: 15px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-close { font-size: 21px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon {
+  width: 30px !important;
+  height: 23px !important;
+  border-width: 3px !important;
+  border-radius: 3px 3px 9px 9px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-book-icon::after {
+  left: 12px !important;
+  top: -3px !important;
+  bottom: -3px !important;
+  border-width: 3px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-control > label,
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-label { font-size: 14px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-size-value { font-size: 9px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-select { font-size: 10px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon {
+  width: 28px !important;
+  height: 28px !important;
+  font-size: 13px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-mixed { font-size: 11px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-theme-swatch {
+  width: 31px !important;
+  height: 31px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-accessibility .etb-reader-preferences-icon {
+  width: 28px !important;
+  height: 28px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-eye::before {
+  width: 18px !important;
+  height: 11px !important;
+  border-width: 2px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-icon-eye::after {
+  width: 6px !important;
+  height: 6px !important;
+}
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-accessibility strong { font-size: 11px !important; }
+.etb-reader-preferences-overlay.is-open .etb-reader-preferences-description { font-size: 9px !important; }

@@ -115,7 +115,7 @@
     if (!document.querySelector('link[data-etb-reader-preferences]')) {
       var preferencesStyles = document.createElement("link");
       preferencesStyles.rel = "stylesheet";
-      preferencesStyles.href = "assets/reader-preferences.css?v=reader-preferences-6";
+      preferencesStyles.href = "assets/reader-preferences.css?v=reader-preferences-7";
       preferencesStyles.setAttribute("data-etb-reader-preferences", "true");
       document.head.appendChild(preferencesStyles);
     }
@@ -172,7 +172,7 @@
     window.addEventListener("resize", reserveNavSpace);
 
     var preferencesScript = document.createElement("script");
-    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-6";
+    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-7";
     preferencesScript.defer = true;
     preferencesScript.setAttribute("data-etb-reader-preferences", "true");
     document.body.appendChild(preferencesScript);
