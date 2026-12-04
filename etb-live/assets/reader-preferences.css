@@ -421,6 +421,38 @@ body.etb-reader-mode-night .etb-homework-instructions {
 body.etb-reader-mode-night .etb-dashboard-card-head,
 body.etb-reader-mode-night .etb-homework-instructions h2 { color: #f3f5f7 !important; }
 
+/* The Alongside the Lesson progress slot is a separate light-mode override in
+   chapter17.css, so restyle that component explicitly for Night mode. */
+body.etb-reader-mode-night .chapter17-progress-slot .etb-overall-float {
+  background: #252b34 !important;
+  color: #f3f5f7 !important;
+  border-color: #596675 !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,.28) !important;
+}
+body.etb-reader-mode-night .chapter17-progress-slot .etb-overall-float-title {
+  background: #303641 !important;
+  color: #f3f5f7 !important;
+  border-color: #667789 !important;
+}
+body.etb-reader-mode-night .chapter17-progress-slot .etb-overall-float-percent { color: #d7e1ea !important; }
+body.etb-reader-mode-night .chapter17-progress-slot .etb-overall-float-bar { background: #4a5563 !important; }
+body.etb-reader-mode-night .chapter17-progress-slot .etb-overall-float-bar span { background: #62c1b7 !important; }
+body.etb-reader-mode-night .chapter17-progress-slot .etb-homework-instructions-toggle {
+  background: #303641 !important;
+  color: #f3f5f7 !important;
+  border-color: #667789 !important;
+}
+
+/* Restore the visible hamburger lines in the inverted top-bar button. */
+body.etb-reader-mode-night .chapter17-topbar .chapter17-menu-toggle {
+  background: #303641 !important;
+  border-color: #667789 !important;
+}
+body.etb-reader-mode-night .chapter17-topbar .chapter17-menu-toggle span {
+  display: block !important;
+  background: #f3f5f7 !important;
+}
+
 /* Invert the Alongside the Lesson icon without filling its book shape. */
 body.etb-reader-mode-night .chapter17-right-icon {
   background: transparent !important;
@@ -458,9 +490,9 @@ body.etb-reader-mode-night .chapter17-topbar .chapter17-right-toggle {
   border-color: #667789 !important;
   color: #f3f5f7 !important;
 }
-body.etb-reader-mode-night .chapter17-topbar .chapter17-menu-toggle span,
-body.etb-reader-mode-night .chapter17-topbar .chapter17-right-icon,
-body.etb-reader-mode-night .chapter17-topbar .chapter17-right-icon i { background-color: #f3f5f7 !important; border-color: #f3f5f7 !important; }
+body.etb-reader-mode-night .chapter17-topbar .chapter17-menu-toggle span { background-color: #f3f5f7 !important; border-color: #f3f5f7 !important; }
+body.etb-reader-mode-night .chapter17-topbar .chapter17-right-icon { background-color: transparent !important; border-color: #f3f5f7 !important; }
+body.etb-reader-mode-night .chapter17-topbar .chapter17-right-icon i { background-color: #f3f5f7 !important; border-color: transparent !important; }
 body.etb-reader-mode-night .chapter17-topbar #etb-panini-toggle { filter: brightness(.82) saturate(.9); }
 
 /* Graph labels and captions use light ink in Night mode; the embedded practice
