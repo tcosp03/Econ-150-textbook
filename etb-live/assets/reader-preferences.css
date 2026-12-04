@@ -199,12 +199,11 @@ body.ch17-view-resources #chapter17-resources-view {
 }
 
 /* Resources uses the same full-page centered frame as Practice. */
-body.ch17-view-practice #chapter17-practice-view,
 body.ch17-view-resources #chapter17-resources-view {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
+  width: min(980px, 100%) !important;
+  max-width: 980px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   box-sizing: border-box !important;
 }
 body.ch17-view-resources .chapter17-sidebar,
