@@ -713,7 +713,6 @@ body.ch17-view-practice .etb-overall-float{
 .chapter17-topbar .chapter17-brand{
   position:absolute;
   left:24px;
-  z-index:2;
 }
 .chapter17-topbar nav{
   width:100%!important;
