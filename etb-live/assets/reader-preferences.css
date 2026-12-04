@@ -198,6 +198,22 @@ body.ch17-view-resources #chapter17-resources-view {
   padding: 0 !important;
 }
 
+/* Give the Resources view its own evenly padded card. */
+body.ch17-view-resources #chapter17-resources-view {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+  padding: 10px !important;
+  border: 1px solid #dce5e8 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 9px rgba(30, 55, 67, .06) !important;
+  box-sizing: border-box !important;
+}
+body.ch17-view-resources #chapter17-resources-view > * {
+  margin: 0 !important;
+}
+
 /* Resources uses the same full-page centered frame as Practice. */
 body.ch17-view-resources #chapter17-resources-view {
   width: min(980px, 100%) !important;
