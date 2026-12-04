@@ -78,6 +78,40 @@
     }).join("");
   }
 
+  function highlightSearchTerm() {
+    var params = new URLSearchParams(window.location.search);
+    var query = (params.get("search") || "").trim();
+    var root = document.querySelector(".etb");
+    if (!query || !root) return;
+    var terms = query.split(/\s+/).filter(Boolean).map(function (term) { return term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+    if (!terms.length) return;
+    var pattern = new RegExp("(" + terms.join("|") + ")", "ig");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [], node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim() || node.parentElement.closest("script,style,svg,mark")) continue;
+      nodes.push(node);
+    }
+    var first = null;
+    nodes.forEach(function (textNode) {
+      if (!pattern.test(textNode.nodeValue)) { pattern.lastIndex = 0; return; }
+      pattern.lastIndex = 0;
+      var fragment = document.createDocumentFragment(), last = 0, match;
+      while ((match = pattern.exec(textNode.nodeValue))) {
+        fragment.appendChild(document.createTextNode(textNode.nodeValue.slice(last, match.index)));
+        var mark = document.createElement("mark");
+        mark.className = "etb-search-highlight";
+        mark.textContent = match[0];
+        fragment.appendChild(mark);
+        if (!first) first = mark;
+        last = match.index + match[0].length;
+      }
+      fragment.appendChild(document.createTextNode(textNode.nodeValue.slice(last)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    if (first) window.setTimeout(function () { first.scrollIntoView({ behavior: "smooth", block: "center" }); }, 100);
+  }
+
   function init() {
     if (!document.body || document.querySelector(".etb-nav")) return;
 
@@ -106,7 +140,28 @@
       ".etb-nav-unit{padding:7px 12px 4px;color:#1a3a5c;font:700 12px/1.2 Arial,sans-serif}",
       ".etb-nav-option{display:block;width:100%;padding:5px 12px;border:0;background:#fff;color:#1a3a5c;font:400 12px/1.2 Arial,sans-serif;text-align:left;cursor:pointer}",
       ".etb-nav-option:hover,.etb-nav-option:focus{background:#eef4fb;outline:none}",
-      "@media(max-width:760px){.etb-nav-custom{flex:0 0 180px}.etb-nav-select-button{width:180px;height:32px;font-size:11px}.etb-nav-select-menu{width:180px}.etb-nav-unit{font-size:11px}.etb-nav-option{font-size:11px;padding:5px 8px}}"
+      "@media(max-width:760px){.etb-nav-custom{flex:0 0 180px}.etb-nav-select-button{width:180px;height:32px;font-size:11px}.etb-nav-select-menu{width:180px}.etb-nav-unit{font-size:11px}.etb-nav-option{font-size:11px;padding:5px 8px}}",
+      ".chapter17-search-toggle{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:5px;border:1px solid #d5e1e4;border-radius:5px;background:#fff;color:#263d4a;cursor:pointer}",
+      ".chapter17-search-toggle:hover,.chapter17-search-toggle:focus-visible{background:#eef6f5;outline:3px solid #b9d0df;outline-offset:2px}",
+      ".chapter17-search-icon{position:relative;display:block;width:14px;height:14px;border:2px solid currentColor;border-radius:50%;box-sizing:border-box}",
+      ".chapter17-search-icon::after{content:\"\";position:absolute;width:7px;height:2px;right:-6px;bottom:-3px;background:currentColor;transform:rotate(45deg);transform-origin:left center;border-radius:2px}",
+      ".etb-textbook-search-overlay{display:none;position:fixed;inset:0;z-index:11000;align-items:flex-start;justify-content:center;padding:9vh 16px 24px;background:rgba(18,26,36,.55);font-family:Arial,sans-serif}",
+      ".etb-textbook-search-overlay.is-open{display:flex}",
+      ".etb-textbook-search-dialog{position:relative;width:min(640px,100%);max-height:82vh;overflow:auto;padding:22px 24px 24px;border:1px solid #cbd8e2;border-radius:12px;background:#fff;color:#1a1a1a;box-shadow:0 16px 44px rgba(0,0,0,.28)}",
+      ".etb-textbook-search-dialog h2{margin:0 38px 14px 0;color:#183d61;font:700 22px/1.2 Georgia,serif}",
+      ".etb-textbook-search-close{position:absolute;top:12px;right:14px;border:0;background:transparent;color:#5f6d78;font-size:25px;line-height:1;cursor:pointer}",
+      ".etb-textbook-search-form{display:flex;gap:8px}.etb-textbook-search-input{flex:1;min-width:0;height:38px;padding:0 11px;border:1px solid #aebdca;border-radius:6px;background:#fff;color:#17212b;font:14px Arial,sans-serif}.etb-textbook-search-submit{height:38px;padding:0 15px;border:1px solid #1a3a5c;border-radius:6px;background:#1a3a5c;color:#fff;font:700 13px Arial,sans-serif;cursor:pointer}",
+      ".etb-textbook-search-status{margin:12px 0 8px;color:#687b88;font-size:12px}.etb-textbook-search-results{display:grid;gap:8px}.etb-textbook-search-result{display:block;padding:10px 12px;border:1px solid #d5e1e8;border-radius:7px;background:#f8fafb;color:#1a3a5c;text-decoration:none}.etb-textbook-search-result:hover{background:#eef5f8;border-color:#9eb8c8}.etb-textbook-search-result strong{display:block;margin-bottom:4px;font-size:14px}.etb-textbook-search-result span{display:block;color:#5e707c;font-size:12px;line-height:1.45}.etb-textbook-search-result mark{background:#ffe79a;color:inherit;border-radius:2px;padding:0 1px}",
+      "body.etb-reader-mode-night .chapter17-search-toggle{background:#303641;border-color:#667789;color:#f3f5f7}",
+      "body.etb-reader-mode-night .chapter17-search-toggle:hover{background:#3d4a5a}",
+      "body.etb-reader-mode-night .etb-textbook-search-dialog{background:#252b34;color:#f3f5f7;border-color:#596675}",
+      "body.etb-reader-mode-night .etb-textbook-search-dialog h2{color:#f3f5f7}",
+      "body.etb-reader-mode-night .etb-textbook-search-close{color:#d7e1ea}",
+      "body.etb-reader-mode-night .etb-textbook-search-input{background:#303641;color:#f3f5f7;border-color:#667789}",
+      "body.etb-reader-mode-night .etb-textbook-search-status{color:#c8d1da}",
+      "body.etb-reader-mode-night .etb-textbook-search-result{background:#303641;color:#f3f5f7;border-color:#596675}",
+      "body.etb-reader-mode-night .etb-textbook-search-result span{color:#c8d1da}",
+      "body.etb-reader-mode-night .etb-textbook-search-result:hover{background:#3d4a5a}"
     ].join("");
     document.head.appendChild(style);
 
@@ -115,7 +170,7 @@
     if (!document.querySelector('link[data-etb-reader-preferences]')) {
       var preferencesStyles = document.createElement("link");
       preferencesStyles.rel = "stylesheet";
-      preferencesStyles.href = "assets/reader-preferences.css?v=reader-preferences-10";
+      preferencesStyles.href = "assets/reader-preferences.css?v=reader-preferences-11";
       preferencesStyles.setAttribute("data-etb-reader-preferences", "true");
       document.head.appendChild(preferencesStyles);
     }
@@ -137,6 +192,68 @@
       '</div>' +
       '<button type="button" class="etb-reader-preferences-trigger" aria-label="Reader Preferences" title="Reader Preferences" aria-haspopup="dialog" aria-controls="etb-reader-preferences">Aa</button>' +
       next + '</div>';
+
+    function openSearch() {
+      var overlay = document.querySelector("#etb-textbook-search");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "etb-textbook-search";
+        overlay.className = "etb-textbook-search-overlay";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-labelledby", "etb-textbook-search-title");
+        overlay.innerHTML = '<div class="etb-textbook-search-dialog"><button type="button" class="etb-textbook-search-close" aria-label="Close textbook search">×</button><h2 id="etb-textbook-search-title">Search the textbook</h2><form class="etb-textbook-search-form"><input class="etb-textbook-search-input" type="search" placeholder="Search by keyword" aria-label="Search the textbook"><button class="etb-textbook-search-submit" type="submit">Search</button></form><div class="etb-textbook-search-status" aria-live="polite">Search all textbook chapters.</div><div class="etb-textbook-search-results"></div></div>';
+        document.body.appendChild(overlay);
+        var form = overlay.querySelector(".etb-textbook-search-form");
+        var input = overlay.querySelector(".etb-textbook-search-input");
+        var results = overlay.querySelector(".etb-textbook-search-results");
+        var status = overlay.querySelector(".etb-textbook-search-status");
+        function escapeHTML(value) { return value.replace(/[&<>\"]/g, function (ch) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;" }[ch]; }); }
+        function highlightSnippet(text, query) {
+          var safe = escapeHTML(text);
+          return safe.replace(new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), function (match) { return "<mark>" + match + "</mark>"; });
+        }
+        function searchAll(query) {
+          var clean = query.trim();
+          if (!clean) { status.textContent = "Search all textbook chapters."; results.innerHTML = ""; return; }
+          status.textContent = "Searching the textbook…";
+          Promise.all(chapters.map(function (chapter) {
+            return fetch(chapter.file).then(function (response) { return response.ok ? response.text() : ""; }).then(function (html) {
+              var doc = new DOMParser().parseFromString(html, "text/html");
+              var root = doc.querySelector(".etb") || doc.body;
+              root.querySelectorAll("script,style,noscript").forEach(function (node) { node.remove(); });
+              return { chapter: chapter, text: (root.textContent || "").replace(/\s+/g, " ").trim() };
+            }).catch(function () { return { chapter: chapter, text: "" }; });
+          })).then(function (items) {
+            var terms = clean.toLowerCase().split(/\s+/).filter(Boolean);
+            var matches = items.filter(function (item) { var lower = item.text.toLowerCase(); return terms.every(function (term) { return lower.indexOf(term) >= 0; }); }).slice(0, 20);
+            status.textContent = matches.length + " result" + (matches.length === 1 ? "" : "s") + " found.";
+            results.innerHTML = matches.map(function (item) {
+              var lower = item.text.toLowerCase(), at = lower.indexOf(terms[0]), start = Math.max(0, at - 90), snippet = item.text.slice(start, start + 220);
+              return '<a class="etb-textbook-search-result" href="' + item.chapter.file + "?search=" + encodeURIComponent(clean) + '"><strong>' + escapeHTML(item.chapter.label) + '</strong><span>' + highlightSnippet(snippet, clean) + '</span></a>';
+            }).join("") || '<div class="etb-textbook-search-status">No matching chapters found.</div>';
+          });
+        }
+        form.addEventListener("submit", function (event) { event.preventDefault(); searchAll(input.value); });
+        overlay.querySelector(".etb-textbook-search-close").addEventListener("click", function () { overlay.classList.remove("is-open"); });
+        overlay.addEventListener("click", function (event) { if (event.target === overlay) overlay.classList.remove("is-open"); });
+        overlay.addEventListener("keydown", function (event) { if (event.key === "Escape") overlay.classList.remove("is-open"); });
+      }
+      overlay.classList.add("is-open");
+      overlay.querySelector(".etb-textbook-search-input").focus();
+    }
+
+    var topNav = document.querySelector(".chapter17-topbar nav");
+    if (topNav && !topNav.querySelector(".chapter17-search-toggle")) {
+      var searchButton = document.createElement("button");
+      searchButton.type = "button";
+      searchButton.className = "chapter17-search-toggle";
+      searchButton.setAttribute("aria-label", "Search textbook");
+      searchButton.title = "Search textbook";
+      searchButton.innerHTML = '<span class="chapter17-search-icon" aria-hidden="true"></span>';
+      searchButton.addEventListener("click", openSearch);
+      topNav.appendChild(searchButton);
+    }
     var picker = nav.querySelector(".etb-nav-custom");
     var trigger = nav.querySelector(".etb-nav-select-button");
     var menu = nav.querySelector(".etb-nav-select-menu");
@@ -172,10 +289,11 @@
     window.addEventListener("resize", reserveNavSpace);
 
     var preferencesScript = document.createElement("script");
-    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-10";
+    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-11";
     preferencesScript.defer = true;
     preferencesScript.setAttribute("data-etb-reader-preferences", "true");
     document.body.appendChild(preferencesScript);
+    highlightSearchTerm();
   }
 
   if (document.readyState === "loading") {

@@ -421,6 +421,26 @@ body.etb-reader-mode-night .etb-homework-instructions {
 body.etb-reader-mode-night .etb-dashboard-card-head,
 body.etb-reader-mode-night .etb-homework-instructions h2 { color: #f3f5f7 !important; }
 
+/* Invert the Alongside the Lesson icon without filling its book shape. */
+body.etb-reader-mode-night .chapter17-right-icon {
+  background: transparent !important;
+  border-color: #f3f5f7 !important;
+}
+body.etb-reader-mode-night .chapter17-right-icon i {
+  background: #f3f5f7 !important;
+  border-color: transparent !important;
+}
+
+/* Catch remaining dark inline/component text in Night mode. */
+body.etb-reader-mode-night .etb :where(h1,h2,h3,h4,h5,h6,p,li,dt,dd,td,th,span,strong,em,label,a,summary,button),
+body.etb-reader-mode-night .chapter17-right-rail :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,label,a,button),
+body.etb-reader-mode-night .etb-nav :where(a,button,span) {
+  color: #f3f5f7 !important;
+}
+body.etb-reader-mode-night .etb :where(.etb-slbl,.etb-deck,.etb-title-unit,.etb-title-meta,.etb-photo-credit,.etb-yt-note),
+body.etb-reader-mode-night .chapter17-right-rail :where(.chapter17-right-head h2) { color: #c8d1da !important; }
+body.etb-reader-mode-night .etb-search-highlight { background: #806b22 !important; color: #fff8d6 !important; }
+
 /* Chapter top bar follows the selected Night theme. */
 body.etb-reader-mode-night .chapter17-topbar {
   background: #252b34 !important;
