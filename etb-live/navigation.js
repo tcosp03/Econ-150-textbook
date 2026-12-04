@@ -301,54 +301,67 @@
       figure.innerHTML = '<img src="assets/chapter17-commons-hook.jpg" alt="A frustrated fisherman holding an empty hook while many boats crowd a lake"><figcaption id="ch17-commons-caption"><strong>Everyone brought a hook. Nobody brought more fish.</strong> The tragedy of the commons begins when private incentives overwhelm shared responsibility.</figcaption>';
       titleCard.insertAdjacentElement("afterend", figure);
 
-      var placeholder = null;
       var startY = 0;
       var dropY = 0;
       var fadeStartY = 0;
       var floating = false;
+      var floatingCard = null;
       function measure() {
         var typesY = typesSection.getBoundingClientRect().top + window.scrollY;
         var navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--etb-nav-height")) || 60;
         var figureHeight = figure.getBoundingClientRect().height || 420;
-        var positionSource = placeholder || figure;
-        startY = positionSource.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+        startY = figure.getBoundingClientRect().top + window.scrollY - navHeight - 12;
         dropY = typesY - figureHeight - navHeight - 24;
         fadeStartY = dropY - Math.max(220, figureHeight * .55);
+      }
+      function syncFloatingPosition(navHeight) {
+        if (!floatingCard) return;
+        var rect = figure.getBoundingClientRect();
+        floatingCard.style.setProperty("--ch17-floating-left", Math.round(rect.left) + "px");
+        floatingCard.style.setProperty("--ch17-floating-width", Math.round(rect.width) + "px");
+        floatingCard.style.setProperty("--ch17-floating-top", navHeight + "px");
+      }
+      function beginFloating(navHeight) {
+        if (floating) return;
+        floatingCard = figure.cloneNode(true);
+        floatingCard.removeAttribute("aria-labelledby");
+        floatingCard.querySelectorAll("[id]").forEach(function (node) { node.removeAttribute("id"); });
+        floatingCard.classList.remove("is-ended", "is-source-hidden");
+        floatingCard.classList.add("is-floating");
+        floatingCard.setAttribute("aria-hidden", "true");
+        document.body.appendChild(floatingCard);
+        figure.classList.add("is-source-hidden");
+        floating = true;
+        syncFloatingPosition(navHeight);
+      }
+      function endFloating() {
+        if (!floating) return;
+        if (floatingCard) {
+          floatingCard.remove();
+          floatingCard = null;
+        }
+        figure.classList.remove("is-source-hidden");
+        figure.classList.add("is-ended");
+        floating = false;
       }
       function update() {
         var navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--etb-nav-height")) || 60;
         var scrollY = window.scrollY || window.pageYOffset || 0;
         var fadeProgress = Math.max(0, Math.min(1, (scrollY - fadeStartY) / Math.max(1, dropY - fadeStartY)));
-        figure.style.setProperty("--ch17-hook-progress", fadeProgress.toFixed(3));
+        if (floatingCard) floatingCard.style.setProperty("--ch17-hook-progress", fadeProgress.toFixed(3));
 
         if (!floating && scrollY >= startY && scrollY < dropY) {
-          var rect = figure.getBoundingClientRect();
-          placeholder = document.createElement("div");
-          placeholder.className = "ch17-commons-hero-placeholder";
-          placeholder.style.height = rect.height + "px";
-          placeholder.style.margin = getComputedStyle(figure).margin;
-          figure.parentNode.insertBefore(placeholder, figure);
           figure.classList.remove("is-ended");
-          figure.classList.add("is-floating");
-          figure.style.setProperty("--ch17-floating-left", rect.left + "px");
-          figure.style.setProperty("--ch17-floating-width", rect.width + "px");
-          figure.style.setProperty("--ch17-floating-top", navHeight + "px");
-          floating = true;
+          beginFloating(navHeight);
         }
 
         if (floating && scrollY >= dropY) {
-          figure.classList.remove("is-floating");
-          figure.classList.add("is-ended");
-          figure.style.removeProperty("--ch17-floating-left");
-          figure.style.removeProperty("--ch17-floating-width");
-          figure.style.removeProperty("--ch17-floating-top");
-          if (placeholder) { placeholder.remove(); placeholder = null; }
-          floating = false;
+          endFloating();
         }
         if (!floating && scrollY < startY) {
           figure.classList.remove("is-ended");
-          figure.style.removeProperty("--ch17-hook-progress");
         }
+        syncFloatingPosition(navHeight);
       }
       measure();
       update();

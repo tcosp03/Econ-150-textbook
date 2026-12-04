@@ -344,6 +344,11 @@ body.ch17-view-focus .etb {
   line-height: 1.55;
 }
 .ch17-commons-hero figcaption strong { color: #8a6d2f; }
+.ch17-commons-hero.is-source-hidden {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 .ch17-commons-hero.is-ended {
   position: relative;
   z-index: 0;
@@ -358,12 +363,9 @@ body.ch17-view-focus .etb {
   width: var(--ch17-floating-width, 100%) !important;
   margin: 0 !important;
   z-index: 10020 !important;
+  pointer-events: none !important;
   transform: translateY(calc(var(--ch17-hook-progress, 0) * -90px)) !important;
   opacity: calc(1 - (var(--ch17-hook-progress, 0) * .92)) !important;
-}
-.ch17-commons-hero-placeholder {
-  display: block;
-  visibility: hidden;
 }
 body.etb-reader-mode-night .ch17-commons-hero {
   border-color: #566372;
