@@ -309,6 +309,11 @@ body.ch17-view-resources #chapter17-resources-view .etb-figure .etb-svgwrap svg 
 }
 
 /* Chapter 17 opening illustration, matching the later chapter art pattern. */
+body.ch17-view-textbook .etb,
+body.ch17-view-focus .etb {
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
 .ch17-commons-hero {
   position: sticky;
   top: calc(var(--etb-nav-height, 60px) + 12px);

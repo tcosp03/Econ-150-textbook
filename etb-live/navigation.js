@@ -322,7 +322,7 @@
     addChapter17HookArt();
 
     var preferencesScript = document.createElement("script");
-    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-22";
+    preferencesScript.src = "assets/reader-preferences.js?v=reader-preferences-23";
     preferencesScript.defer = true;
     preferencesScript.setAttribute("data-etb-reader-preferences", "true");
     document.body.appendChild(preferencesScript);
